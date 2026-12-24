@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Архив ЕГЭ · 1900–1939 (История России/СССР и Всеобщая история)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. ДИЗАЙН-ТОКЕНЫ: «ДНЕВНОЙ АРХИВ» (СВЕТЛАЯ) И «НОЧНАЯ БИБЛИОТЕКА» (ТЁМНАЯ)
+       ===================================================================== */
+    :root {
+      --bg: #f6f0e4;
+      --bg-deep: #ebe1cd;
+      --paper: #fcf8ef;
+      --paper-alt: #f2e9d6;
+      --ink: #231f1a;
+      --ink-soft: #574a3c;
+      --ink-muted: #7a6a58;
+      --border: #d4c3a3;
+      --border-strong: #a68f6a;
+      --accent: #8b2626;
+      --accent-soft: rgba(139, 38, 38, 0.10);
+      --gold: #a67c37;
+      --gold-soft: rgba(166, 124, 55, 0.14);
+      --navy: #2b4c6b;
+      --navy-soft: rgba(43, 76, 107, 0.10);
+      --good: #2d6a4f;
+      --good-bg: rgba(45, 106, 79, 0.13);
+      --bad: #9b2226;
+      --bad-bg: rgba(155, 34, 38, 0.12);
+      --marker: #f9d959;
+      --marker-ink: #231f1a;
+      --shadow: 0 8px 24px rgba(42, 30, 16, 0.09);
+      --radius: 8px;
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'PT Serif', Georgia, serif;
+      --font-mono: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181411;
+      --bg-deep: #110e0c;
+      --paper: #221c17;
+      --paper-alt: #2b231d;
+      --ink: #efe6d5;
+      --ink-soft: #cbbba1;
+      --ink-muted: #9a8a73;
+      --border: #473a2e;
+      --border-strong: #6e5a47;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.15);
+      --gold: #d4a359;
+      --gold-soft: rgba(212, 163, 89, 0.16);
+      --navy: #7ca7cc;
+      --navy-soft: rgba(124, 167, 204, 0.15);
+      --good: #62b687;
+      --good-bg: rgba(98, 182, 135, 0.15);
+      --bad: #e06c65;
+      --bad-bg: rgba(224, 108, 101, 0.16);
+      --marker: #8c6a1f;
+      --marker-ink: #fff8e6;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(166, 124, 55, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(139, 38, 38, 0.05) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(166, 143, 106, 0.03) 29px);
+      padding-bottom: 52px;
+    }
+
+    h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.01em; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       2. ШАПКА КНИГИ И НАВИГАЦИЯ (5 РАЗДЕЛОВ)
+       ===================================================================== */
+    .book-header {
+      background: var(--paper);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .book-header::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wax-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b53838, #8b2626 68%, #591414);
+      color: #fcf8ef;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(252, 248, 239, 0.35), 0 3px 8px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stat-pill strong { color: var(--accent); }
+
+    .theme-btn {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Навигация: 5 вкладок */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tab {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-bottom: 3px solid var(--border-strong);
+      border-radius: 8px 8px 3px 3px;
+      padding: 10px 6px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .nav-tab:hover { background: var(--paper); color: var(--ink); }
+
+    .nav-tab.active {
+      background: var(--paper);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(139, 38, 38, 0.12);
+    }
+
+    .nav-badge {
+      background: var(--accent);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       3. ОСНОВНЫЕ КАРТОЧКИ, ШТАМПЫ, КНОПКИ И ФИЛЬТРЫ
+       ===================================================================== */
+    .folio {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 { font-size: 1.48rem; font-weight: 700; }
+
+    .stamp {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+      transform: rotate(-1deg);
+    }
+
+    .stamp.navy { border-color: var(--navy); color: var(--navy); transform: rotate(0.8deg); }
+    .stamp.gold { border-color: var(--gold); color: var(--gold); transform: rotate(0deg); }
+    .stamp.good { border-color: var(--good); color: var(--good); transform: rotate(0deg); }
+
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      letter-spacing: 0.4em;
+      font-size: 0.85rem;
+      margin: 16px 0;
+      user-select: none;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--accent); color: var(--ink); }
+    .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fcf8ef;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    html[data-theme="dark"] .btn { color: #181411; }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    html[data-theme="dark"] .btn-secondary { color: var(--ink); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+    .btn-good { background: var(--good); border-color: var(--good); color: #fcf8ef; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #181411; }
+
+    /* Карточки 7 режимов */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
+    .mode-card {
+      text-align: left;
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mode-card:hover {
+      background: var(--paper);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-card.accent-left { border-left: 4px solid var(--accent); }
+    .mode-card.blitz-card {
+      border-left: 4px solid var(--gold);
+      background: linear-gradient(135deg, var(--paper-alt), var(--gold-soft));
+    }
+
+    .mode-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mode-title { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; }
+    .mode-desc { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
+
+    /* =====================================================================
+       4. ИГРОВОЙ ЭКРАН: SVG-ЗАЛ, ДОСЬЕ, АРХИВ ДОКУМЕНТОВ, ЗАДАНИЕ 21
+       ===================================================================== */
+    .progress-track {
+      height: 7px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .game-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .visual-frame {
+      background: var(--paper-alt);
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .visual-frame svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #f8f1e0;
+    }
+
+    .visual-caption {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    .dossier-facts {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--paper);
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .dossier-facts ul { padding-left: 18px; display: grid; gap: 4px; }
+
+    /* Архивный лист документа */
+    .doc-sheet {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .doc-marker {
+      background: transparent;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 0.35s ease;
+    }
+
+    .doc-sheet.revealed .doc-marker {
+      background: var(--marker);
+      color: var(--marker-ink);
+      font-weight: 700;
+    }
+
+    .question-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .options-list { display: grid; gap: 10px; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 13px 15px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .opt-btn:hover:not(:disabled) { background: var(--paper); border-color: var(--accent); }
+    .opt-btn.correct { background: var(--good-bg); border: 2px solid var(--good); font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border: 2px solid var(--bad); }
+
+    .order-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .order-num.picked { background: var(--accent); border-color: var(--accent); color: #fcf8ef; }
+    html[data-theme="dark"] .order-num.picked { color: #181411; }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border-left: 4px solid var(--navy);
+      background: var(--paper-alt);
+      font-size: 0.9rem;
+    }
+
+    .explain-box.good { border-left-color: var(--good); background: var(--good-bg); }
+    .explain-box.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+
+    .trap-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      font-size: 0.84rem;
+    }
+
+    /* Конструктор Задания 21 */
+    .c21-grid { display: grid; gap: 12px; margin-bottom: 12px; }
+    .c21-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: block; }
+    .c21-area {
+      width: 100%;
+      min-height: 84px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-alt);
+      color: var(--ink);
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .checklist { display: grid; gap: 6px; margin: 12px 0; font-size: 0.88rem; }
+    .checklist label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+    /* =====================================================================
+       5. МНЕМОКАРТОЧКИ (3D FLIP)
+       ===================================================================== */
+    .flip-stage { perspective: 1100px; min-height: 310px; cursor: pointer; margin: 14px 0; }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-strong);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-front { background: var(--paper); align-items: center; text-align: center; }
+    .flip-back { background: var(--paper-alt); transform: rotateY(180deg); justify-content: flex-start; overflow-y: auto; }
+
+    .mnemo-rule {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       6. СИНХРОНИЗАЦИЯ, ОШИБКИ И ПРОФИЛЬ
+       ===================================================================== */
+    .search-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+
+    .input-field {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-alt);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .sync-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper-alt);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .sync-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+
+    .sync-col {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+    }
+
+    .sync-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-card .val {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-card .lbl { font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+
+    .seals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .seal-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper-alt);
+      opacity: 0.55;
+    }
+
+    .seal-card.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .seal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b53838, #8b2626 70%);
+      color: #fcf8ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Модалка и Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 8, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: var(--paper);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      z-index: 110;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 760px) {
+      .nav-tabs { grid-template-columns: repeat(3, 1fr); }
+      .sync-cols { grid-template-columns: 1fr; }
+      .folio { padding: 16px; }
+      .brand-title { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+    <header class="book-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="wax-seal" aria-hidden="true">XX</div>
+          <div>
+            <h1 class="brand-title">Архив ЕГЭ · 1900–1939</h1>
+            <div class="brand-sub">История России / СССР и Всеобщая история · Кодификатор ФИПИ</div>
+          </div>
+        </div>
+        <div class="header-stats">
+          <div class="stat-pill">Ранг: <strong id="hdrRank">Архивариус</strong></div>
+          <div class="stat-pill">XP: <strong id="hdrXp">0</strong></div>
+          <div class="stat-pill">Серия: <strong id="hdrStreak">0</strong></div>
+          <button id="themeBtn" class="theme-btn" onclick="toggleTheme()" title="Переключить тему">🌙 Ночная библиотека</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5 РАЗДЕЛОВ НАВИГАЦИИ -->
+    <nav class="nav-tabs" aria-label="Разделы приложения">
+      <button class="nav-tab active" data-tab="play" onclick="switchTab('play')">📖 Играть</button>
+      <button class="nav-tab" data-tab="mnemo" onclick="switchTab('mnemo')">🃏 Мнемокарточки</button>
+      <button class="nav-tab" data-tab="sync" onclick="switchTab('sync')">📜 Синхронизация</button>
+      <button class="nav-tab" data-tab="mistakes" onclick="switchTab('mistakes')">⚠️ Ошибки <span id="navMistakesBadge" class="nav-badge hidden">0</span></button>
+      <button class="nav-tab" data-tab="profile" onclick="switchTab('profile')">🗂️ Профиль</button>
+    </nav>
+
+    <!-- ===================================================================
+         1. РАЗДЕЛ «ИГРАТЬ»
+         =================================================================== -->
+    <section id="tab-play" class="folio">
+      <div class="section-head">
+        <h2>1. Выберите исторический этап</h2>
+        <span class="stamp">Дело № 1900–1939</span>
+      </div>
+      <div id="periodFilters" class="filter-row"></div>
+
+      <div class="section-head" style="margin-top: 8px;">
+        <h2>2. Экзаменационные режимы</h2>
+        <span class="stamp navy">Кодификатор ФИПИ</span>
+      </div>
+
+      <div class="modes-grid">
+        <button class="mode-card accent-left" onclick="startGame('culture')">
+          <div class="mode-top"><span class="stamp">Задание 7 · SVG</span><span>🏛️</span></div>
+          <div class="mode-title">Визуальный зал: Культура</div>
+          <div class="mode-desc">10 встроенных SVG-иллюстраций: Малевич, Шехтель, Петров-Водкин, Татлин, Моор, Щусев, Мельников, метро 1935, Мухина, ДнепроГЭС.</div>
+        </button>
+
+        <button class="mode-card accent-left" onclick="startGame('persons')">
+          <div class="mode-top"><span class="stamp">Задание 5 · Досье</span><span>🎖️</span></div>
+          <div class="mode-title">Визуальное досье: Личности</div>
+          <div class="mode-desc">10 архивных медальонов и фактов из досье (без фамилии на рисунке): Витте, Столыпин, Брусилов, Ленин, Фрунзе, Чичерин, Сокольников, Стаханов, Жуков, Рузвельт.</div>
+        </button>
+
+        <button class="mode-card accent-left" onclick="startGame('docs')">
+          <div class="mode-top"><span class="stamp navy">Задания 6, 13–14</span><span>📜</span></div>
+          <div class="mode-title">Архив документов</div>
+          <div class="mode-desc">9 подлинных отрывков 1905–1939 гг. с автоматической подсветкой ключевых слов-маркеров после ответа.</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('test')">
+          <div class="mode-top"><span class="stamp gold">Задания 1, 3, 5</span><span>🌍</span></div>
+          <div class="mode-title">Россия/СССР и Мир</div>
+          <div class="mode-desc">18 вопросов по ключевым событиям, реформам, войнам и зарубежной истории 1900–1939 гг.</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('chrono')">
+          <div class="mode-top"><span class="stamp navy">Задание 2 ЕГЭ</span><span>⏳</span></div>
+          <div class="mode-title">Хронология: СССР + Мир</div>
+          <div class="mode-desc">8 наборов по 3 события (Россия/СССР + Всеобщая история) с интерактивной расстановкой от раннего к позднему.</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('c21')">
+          <div class="mode-top"><span class="stamp">Задание 21 · Аргументы</span><span>⚖️</span></div>
+          <div class="mode-title">Конструктор Задания 21</div>
+          <div class="mode-desc">5 тем с отдельными полями для России/СССР и зарубежной страны, эталоном ФИПИ и чек-листом на 1–3 балла.</div>
+        </button>
+
+        <button class="mode-card blitz-card" onclick="startGame('blitz')">
+          <div class="mode-top"><span class="stamp gold">Блиц · 60 сек</span><span>⚡</span></div>
+          <div class="mode-title">Блиц 60 секунд (Рекорд: <span id="blitzBestLabel">0</span>)</div>
+          <div class="mode-desc">Динамичный режим на время со счётчиком очков, множителем за серию и сохранением рекорда.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. РАЗДЕЛ «МНЕМОКАРТОЧКИ» (25 КАРТОЧЕК, 6 КАТЕГОРИЙ)
+         =================================================================== -->
+    <section id="tab-mnemo" class="folio hidden">
+      <div class="section-head">
+        <h2>Мнемокарточки по типам заданий ЕГЭ</h2>
+        <span id="mnemoMasteryBadge" class="stamp good">Изучено: 0 / 25</span>
+      </div>
+
+      <div id="mnemoCatFilters" class="filter-row"></div>
+
+      <div class="progress-track">
+        <div id="mnemoProgressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <div class="game-topbar" style="margin-bottom: 4px;">
+        <span id="mnemoCounter" class="font-mono" style="font-size: 0.8rem; color: var(--ink-soft);">Карточка 1 / 25</span>
+        <span id="mnemoStatus" class="font-mono" style="font-size: 0.78rem; color: var(--ink-muted);">Нажмите на карточку для переворота ↻</span>
+      </div>
+
+      <div class="flip-stage" onclick="flipMnemo()">
+        <div id="mnemoFlipCard" class="flip-card">
+          <div class="flip-face flip-front">
+            <span id="mnemoFrontStamp" class="stamp" style="margin-bottom: 14px;">Категория</span>
+            <div id="mnemoFrontIcon" style="font-size: 2.2rem; margin-bottom: 10px;">⏳</div>
+            <h3 id="mnemoFrontTitle" style="font-size: 1.58rem; max-width: 560px;"></h3>
+            <p style="margin-top: 16px; font-size: 0.8rem; color: var(--ink-muted);">✦ Нажмите, чтобы увидеть факт и мнемоническое правило ✦</p>
+          </div>
+          <div class="flip-face flip-back">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span id="mnemoBackStamp" class="stamp navy">Факт и правило</span>
+              <span class="font-mono" style="font-size:0.74rem; color:var(--ink-muted);">Оборотная сторона</span>
+            </div>
+            <div id="mnemoBackFact" style="font-size: 0.96rem; font-weight: 700;"></div>
+            <div id="mnemoBackRule" class="mnemo-rule"></div>
+            <div id="mnemoBackTrap" class="trap-note"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="prevMnemo()">← Назад</button>
+          <button class="btn btn-secondary" onclick="shuffleMnemo()">🔀 Перемешать</button>
+          <button class="btn btn-secondary" onclick="nextMnemo()">Вперёд →</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="markMnemo(false)">Повторить позже ↻</button>
+          <button class="btn btn-good" onclick="markMnemo(true)">Запомнил ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. РАЗДЕЛ «СИНХРОНИЗАЦИЯ»
+         =================================================================== -->
+    <section id="tab-sync" class="folio hidden">
+      <div class="section-head">
+        <h2>Лента синхронизации (1900–1939)</h2>
+        <span class="stamp navy">Россия / СССР ↔ Мир</span>
+      </div>
+
+      <div class="search-bar">
+        <input id="syncSearch" class="input-field" type="text" oninput="renderSync()" placeholder="Поиск по году, событию или фамилии (например: 1938, Мюнхен, Витте)..." />
+        <select id="syncPeriod" class="input-field" style="flex: 0 0 220px;" onchange="renderSync()">
+          <option value="all">Весь период 1900–1939</option>
+          <option value="1900-1914">1900–1914</option>
+          <option value="1914-1922">1914–1922</option>
+          <option value="1921-1929">1921–1929</option>
+          <option value="1929-1939">1929–1939</option>
+        </select>
+      </div>
+
+      <div id="syncList"></div>
+    </section>
+
+    <!-- ===================================================================
+         4. РАЗДЕЛ «ОШИБКИ»
+         =================================================================== -->
+    <section id="tab-mistakes" class="folio hidden">
+      <div class="section-head">
+        <h2>Работа над ошибками</h2>
+        <button id="practiceMistakesBtn" class="btn" onclick="startGame('mistakes')">Отработать ошибки (0)</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 14px;">
+        Сюда автоматически попадают все ошибочные вопросы из любых режимов. После верного ответа вопрос удаляется из списка.
+      </p>
+      <div id="mistakesList"></div>
+    </section>
+
+    <!-- ===================================================================
+         5. РАЗДЕЛ «ПРОФИЛЬ»
+         =================================================================== -->
+    <section id="tab-profile" class="folio hidden">
+      <div class="section-head">
+        <h2>Профиль и статистика</h2>
+        <span class="stamp good">Проверено</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="profRank" class="val" style="font-size: 1.35rem;">Архивариус</div>
+          <div class="lbl">Звание</div>
+        </div>
+        <div class="stat-card">
+          <div id="profXp" class="val">0</div>
+          <div class="lbl">Опыт (XP)</div>
+        </div>
+        <div class="stat-card">
+          <div id="profBestStreak" class="val">0</div>
+          <div class="lbl">Лучшая серия</div>
+        </div>
+        <div class="stat-card">
+          <div id="profBlitz" class="val">0</div>
+          <div class="lbl">Рекорд блица</div>
+        </div>
+        <div class="stat-card">
+          <div id="profMnemo" class="val">0/25</div>
+          <div class="lbl">Мнемокарточки</div>
+        </div>
+        <div class="stat-card">
+          <div id="profC21" class="val">0/5</div>
+          <div class="lbl">Задание 21</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.25rem; margin-bottom: 10px;">Точность по режимам</h3>
+      <div id="modeStatsGrid" class="stats-grid"></div>
+
+      <div class="ornament">✦ ✦ ✦</div>
+
+      <h3 style="font-size: 1.25rem; margin-bottom: 10px;">Архивные печати-достижения</h3>
+      <div id="sealsGrid" class="seals-grid"></div>
+
+      <div class="actions-row" style="justify-content: flex-end; margin-top: 20px;">
+        <button class="btn btn-secondary" onclick="openResetModal()">Сбросить весь прогресс</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         АКТИВНЫЙ ИГРОВОЙ ЭКРАН
+         =================================================================== -->
+    <section id="gameScreen" class="folio hidden">
+      <div class="game-topbar">
+        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.82rem;" onclick="exitGame()">← В меню</button>
+        <div id="gameCounter" class="font-mono" style="font-size: 0.82rem; font-weight: 700;">Вопрос 1 / 10</div>
+        <div id="blitzTimerBox" class="stamp hidden">⏱ 60 СЕК</div>
+      </div>
+
+      <div class="progress-track">
+        <div id="gameProgressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <span id="gameTaskStamp" class="stamp navy">Задание</span>
+        <span id="gameComboStamp" class="stamp gold hidden">Серия ×2</span>
+      </div>
+
+      <!-- Визуальный блок (Культура / Личности) -->
+      <div id="visualContainer" class="visual-frame hidden"></div>
+
+      <!-- Архивный документ -->
+      <div id="docContainer" class="doc-sheet hidden"></div>
+
+      <h2 id="gameQuestion" class="question-text"></h2>
+
+      <!-- Варианты ответов (Тест / Хронология) -->
+      <div id="gameOptions" class="options-list"></div>
+
+      <!-- Кнопки хронологии -->
+      <div id="chronoControls" class="actions-row hidden">
+        <button class="btn btn-secondary" onclick="clearChrono()">Сбросить порядок</button>
+        <button id="chronoSubmitBtn" class="btn" onclick="submitChrono()" disabled>Проверить порядок</button>
+      </div>
+
+      <!-- Конструктор Задания 21 -->
+      <div id="c21Container" class="hidden">
+        <div class="c21-grid">
+          <div>
+            <label class="c21-label" for="c21RuInput">Аргумент для России / СССР:</label>
+            <textarea id="c21RuInput" class="c21-area" placeholder="Укажите конкретный исторический факт и объясните, как он подтверждает тезис..."></textarea>
+          </div>
+          <div>
+            <label class="c21-label" for="c21WorldInput">Аргумент для зарубежной страны:</label>
+            <textarea id="c21WorldInput" class="c21-area" placeholder="Укажите конкретный факт из всеобщей истории и свяжите его с тезисом..."></textarea>
+          </div>
+        </div>
+        <button id="c21RevealBtn" class="btn" onclick="revealC21()">Показать эталон ФИПИ</button>
+
+        <div id="c21ModelBox" class="hidden explain-box" style="margin-top: 14px;">
+          <div style="font-weight: 700; margin-bottom: 8px;">Эталонный ответ ФИПИ:</div>
+          <div id="c21RuModel" style="margin-bottom: 8px;"></div>
+          <div id="c21WorldModel" style="margin-bottom: 10px;"></div>
+          <div class="checklist">
+            <label><input type="checkbox" id="chk1" onchange="updateC21Score()" /> 1 балл: Верно приведён аргумент для России / СССР</label>
+            <label><input type="checkbox" id="chk2" onchange="updateC21Score()" /> 1 балл: Верно приведён аргумент для зарубежной страны</label>
+            <label><input type="checkbox" id="chk3" onchange="updateC21Score()" /> 1 балл: Оба аргумента содержат точные факты без фактических ошибок</label>
+          </div>
+          <div id="c21SelfScore" class="font-mono" style="font-size: 0.84rem; font-weight: 700; margin-bottom: 10px;">Самооценка: 0 / 3 балла</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-good" onclick="gradeC21(true)">Зачесть задание (+20 XP) ✓</button>
+            <button class="btn btn-gold" onclick="gradeC21(false)">Добавить в ошибки ↻</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Пояснение после ответа -->
+      <div id="gameExplain" class="explain-box hidden"></div>
+
+      <div class="actions-row" style="justify-content: flex-end;">
+        <button id="gameNextBtn" class="btn hidden" onclick="nextQuestion()">Следующий вопрос →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ЭКРАН ИТОГОВ РАУНДА
+         =================================================================== -->
+    <section id="resultScreen" class="folio hidden" style="text-align: center;">
+      <div class="wax-seal" style="margin: 0 auto 14px; width: 64px; height: 64px; font-size: 1.7rem;">✦</div>
+      <h2 id="resTitle" style="font-size: 1.85rem;">Раунд завершён</h2>
+      <p id="resDesc" style="color: var(--ink-soft); margin: 6px 0 18px;"></p>
+
+      <div class="stats-grid" style="max-width: 500px; margin: 0 auto 20px;">
+        <div class="stat-card">
+          <div id="resCorrect" class="val">0/0</div>
+          <div class="lbl">Верно</div>
+        </div>
+        <div class="stat-card">
+          <div id="resAccuracy" class="val">0%</div>
+          <div class="lbl">Точность</div>
+        </div>
+        <div class="stat-card">
+          <div id="resXp" class="val">+0</div>
+          <div class="lbl">Опыт XP</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="exitGame()">К выбору режима</button>
+        <button id="resMistakesBtn" class="btn btn-gold hidden" onclick="startGame('mistakes')">Отработать ошибки</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО СБРОСА ПРОГРЕССА -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-size: 1.38rem; margin-bottom: 8px;">Сбросить весь прогресс?</h3>
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 16px;">
+        Будут очищены очки, серия, рекорд блица, статистика по режимам, список ошибок, изученные мнемокарточки и пройденные задания 21.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="closeResetModal()">Отмена</button>
+        <button class="btn" onclick="confirmReset()">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ВСТРОЕННЫЕ SVG-ИЛЛЮСТРАЦИИ: КУЛЬТУРА (10) — БЕЗ ТЕКСТОВЫХ ПОДСКАЗОК
+    // =========================================================================
+    const SVG_CULTURE = {
+      malevich: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#efe4cd"/>
+        <rect x="95" y="22" width="170" height="176" fill="#fcf8ef" stroke="#7c5e3c" stroke-width="6"/>
+        <rect x="103" y="30" width="154" height="160" fill="#f7eed9" stroke="#c7b08a" stroke-width="1"/>
+        <rect x="125" y="55" width="110" height="110" fill="#171412"/>
+        <path d="M126 57 L234 57 M126 163 L234 163" stroke="#362f29" stroke-width="0.6" stroke-dasharray="4 3"/>
+      </svg>`,
+
+      shekhtel: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#f2e7cf"/>
+        <line x1="24" y1="190" x2="336" y2="190" stroke="#231f1a" stroke-width="2"/>
+        <rect x="52" y="56" width="256" height="134" fill="#fcf8ef" stroke="#231f1a" stroke-width="2"/>
+        <rect x="52" y="56" width="256" height="24" fill="#2b4c6b" fill-opacity="0.22" stroke="#231f1a" stroke-width="1.5"/>
+        <path d="M56,68 Q86,56 116,68 T176,68 T236,68 T296,68" fill="none" stroke="#8b2626" stroke-width="2.2"/>
+        <rect x="72" y="100" width="66" height="60" rx="16" fill="#2b4c6b" fill-opacity="0.78" stroke="#231f1a" stroke-width="1.8"/>
+        <path d="M72,128 Q105,112 138,128" fill="none" stroke="#fcf8ef" stroke-width="1.8"/>
+        <rect x="162" y="96" width="124" height="66" rx="8" fill="#2b4c6b" fill-opacity="0.78" stroke="#231f1a" stroke-width="1.8"/>
+        <path d="M162,120 Q224,104 286,120 M204,96 L204,162 M244,96 L244,162" fill="none" stroke="#fcf8ef" stroke-width="1.5"/>
+      </svg>`,
+
+      petrov_vodkin: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#d9cbb0"/>
+        <rect x="20" y="16" width="320" height="188" fill="#4f7c8a" stroke="#6b4f32" stroke-width="5"/>
+        <path d="M20,148 Q180,130 340,148 L340,204 L20,204 Z" fill="#2b5a6b"/>
+        <!-- Красный конь -->
+        <path d="M112,174 L126,118 L156,92 L206,86 L232,102 L248,174 L228,174 L216,130 L166,132 L144,174 Z" fill="#b82921" stroke="#5c130e" stroke-width="2"/>
+        <path d="M156,92 L134,58 L148,48 L174,78 Z" fill="#b82921" stroke="#5c130e" stroke-width="2"/>
+        <path d="M134,58 L116,66 L124,76 L142,70 Z" fill="#b82921" stroke="#5c130e" stroke-width="1.5"/>
+        <!-- Всадник -->
+        <circle cx="182" cy="54" r="10" fill="#e8c79e" stroke="#5c4028" stroke-width="1.5"/>
+        <path d="M174,64 L190,64 L194,96 L172,96 Z" fill="#e8c79e" stroke="#5c4028" stroke-width="1.5"/>
+      </svg>`,
+
+      tatlin: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#ece1c8"/>
+        <g stroke="#2b4c6b" stroke-opacity="0.18" stroke-width="1">
+          <line x1="0" y1="44" x2="360" y2="44"/><line x1="0" y1="88" x2="360" y2="88"/>
+          <line x1="0" y1="132" x2="360" y2="132"/><line x1="0" y1="176" x2="360" y2="176"/>
+        </g>
+        <line x1="40" y1="196" x2="320" y2="196" stroke="#231f1a" stroke-width="2"/>
+        <!-- Наклонная спиральная башня -->
+        <g stroke="#8b2626" stroke-width="2.4" fill="none">
+          <line x1="130" y1="196" x2="215" y2="24"/>
+          <line x1="210" y1="196" x2="225" y2="28"/>
+          <path d="M122,184 Q180,162 222,182"/>
+          <path d="M138,150 Q186,130 220,148"/>
+          <path d="M154,116 Q192,100 220,114"/>
+          <path d="M170,84 Q198,72 220,82"/>
+          <path d="M188,54 Q206,46 222,52"/>
+        </g>
+        <!-- Внутренние геометрические объёмы -->
+        <rect x="158" y="138" width="38" height="30" fill="#2b4c6b" fill-opacity="0.25" stroke="#231f1a" stroke-width="1.4" transform="rotate(-12 177 153)"/>
+        <polygon points="172,118 206,118 192,88" fill="#a67c37" fill-opacity="0.3" stroke="#231f1a" stroke-width="1.4"/>
+      </svg>`,
+
+      moor: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#f3e6ca"/>
+        <rect x="14" y="14" width="332" height="192" fill="none" stroke="#8b2626" stroke-width="3.5"/>
+        <rect x="260" y="72" width="14" height="100" fill="#3a3129"/>
+        <rect x="286" y="56" width="16" height="116" fill="#3a3129"/>
+        <path d="M268,68 Q290,46 326,50" fill="none" stroke="#7a6a58" stroke-width="6" stroke-linecap="round"/>
+        <!-- Будёновка и фигура с указующим жестом -->
+        <polygon points="150,40 124,78 176,78" fill="#8b2626" stroke="#231f1a" stroke-width="1.8"/>
+        <circle cx="150" cy="64" r="4.5" fill="#f9d959"/>
+        <circle cx="150" cy="96" r="17" fill="#e6cfa8" stroke="#231f1a" stroke-width="1.8"/>
+        <path d="M114,194 L126,116 L176,116 L190,194 Z" fill="#8b2626" stroke="#231f1a" stroke-width="2"/>
+        <rect x="166" y="122" width="66" height="15" rx="6" fill="#e6cfa8" stroke="#231f1a" stroke-width="1.8"/>
+      </svg>`,
+
+      mausoleum: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#efe3c8"/>
+        <line x1="24" y1="188" x2="336" y2="188" stroke="#231f1a" stroke-width="2"/>
+        <rect x="64" y="138" width="232" height="50" fill="#7c2019" stroke="#231f1a" stroke-width="2"/>
+        <rect x="88" y="112" width="184" height="26" fill="#6b1b15" stroke="#231f1a" stroke-width="2"/>
+        <rect x="114" y="88" width="132" height="24" fill="#7c2019" stroke="#231f1a" stroke-width="2"/>
+        <rect x="132" y="70" width="96" height="18" fill="#211c1a" stroke="#231f1a" stroke-width="1.8"/>
+        <rect x="122" y="56" width="116" height="14" fill="#7c2019" stroke="#231f1a" stroke-width="1.8"/>
+        <rect x="158" y="150" width="44" height="38" fill="#181412"/>
+        <rect x="148" y="138" width="64" height="10" fill="#181412"/>
+      </svg>`,
+
+      melnikov: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#f3e8d0"/>
+        <line x1="28" y1="192" x2="332" y2="192" stroke="#231f1a" stroke-width="2"/>
+        <rect x="165" y="40" width="110" height="152" fill="#e5d5b3" stroke="#231f1a" stroke-width="2"/>
+        <rect x="85" y="64" width="120" height="128" fill="#fcf8ef" stroke="#231f1a" stroke-width="2"/>
+        <rect x="102" y="84" width="86" height="58" fill="#2b4c6b" fill-opacity="0.82" stroke="#231f1a" stroke-width="1.5"/>
+        <line x1="130" y1="84" x2="130" y2="142" stroke="#fcf8ef" stroke-width="1.5"/>
+        <line x1="158" y1="84" x2="158" y2="142" stroke="#fcf8ef" stroke-width="1.5"/>
+        <line x1="102" y1="113" x2="188" y2="113" stroke="#fcf8ef" stroke-width="1.5"/>
+        <g fill="#2b4c6b" stroke="#231f1a" stroke-width="1.2">
+          <polygon points="222,56 232,62 232,74 222,80 212,74 212,62"/>
+          <polygon points="250,56 260,62 260,74 250,80 240,74 240,62"/>
+          <polygon points="236,86 246,92 246,104 236,110 226,104 226,92"/>
+          <polygon points="222,116 232,122 232,134 222,140 212,134 212,122"/>
+          <polygon points="250,116 260,122 260,134 250,140 240,134 240,122"/>
+        </g>
+      </svg>`,
+
+      metro: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#f3e8d0"/>
+        <path d="M55,194 L55,104 A125,92 0 0,1 305,104 L305,194" fill="#fcf8ef" stroke="#231f1a" stroke-width="2.5"/>
+        <path d="M90,194 L90,118 A90,68 0 0,1 270,118 L270,194" fill="#e5d5b3" stroke="#a67c37" stroke-width="2"/>
+        <rect x="94" y="116" width="18" height="78" fill="#d3bd94" stroke="#231f1a" stroke-width="1.5"/>
+        <rect x="248" y="116" width="18" height="78" fill="#d3bd94" stroke="#231f1a" stroke-width="1.5"/>
+        <circle cx="180" cy="76" r="24" fill="#fcf8ef" stroke="#8b2626" stroke-width="3"/>
+        <path d="M167,86 L172,66 L180,80 L188,66 L193,86" fill="none" stroke="#8b2626" stroke-width="4" stroke-linejoin="round"/>
+      </svg>`,
+
+      mukhina: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#f3e8d0"/>
+        <polygon points="120,196 136,150 224,150 240,196" fill="#d8c5a0" stroke="#231f1a" stroke-width="2"/>
+        <path d="M150,150 L158,104 L142,84 L165,72 L182,48 L190,54 L176,88 L172,150 Z" fill="#2b2623"/>
+        <path d="M188,150 L194,106 L216,96 L202,74 L190,48 L182,54 L186,98 L178,150 Z" fill="#423a35"/>
+        <path d="M202,94 Q246,98 274,118 Q240,114 200,112 Z" fill="#8b2626"/>
+        <path d="M168,44 L182,30 M176,24 L188,36" stroke="#231f1a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M186,42 A14,14 0 1,0 198,24" fill="none" stroke="#8b2626" stroke-width="3.2"/>
+      </svg>`,
+
+      dneproges: `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="220" fill="#e9dfc7"/>
+        <!-- Дуговая плотина ГЭС -->
+        <path d="M30,112 Q180,68 330,112 L330,148 Q180,108 30,148 Z" fill="#6d645b" stroke="#231f1a" stroke-width="2"/>
+        <!-- Водосбросы -->
+        <g stroke="#2b4c6b" stroke-width="5" stroke-linecap="round">
+          <line x1="78" y1="116" x2="78" y2="178"/><line x1="112" y1="108" x2="112" y2="178"/>
+          <line x1="146" y1="103" x2="146" y2="178"/><line x1="180" y1="100" x2="180" y2="178"/>
+          <line x1="214" y1="103" x2="214" y2="178"/><line x1="248" y1="108" x2="248" y2="178"/>
+          <line x1="282" y1="116" x2="282" y2="178"/>
+        </g>
+        <!-- Волны реки внизу -->
+        <path d="M20,180 Q60,170 100,180 T180,180 T260,180 T340,180 L340,210 L20,210 Z" fill="#2b4c6b" fill-opacity="0.72"/>
+        <!-- Опора ЛЭП -->
+        <path d="M292,88 L302,38 L312,88 M290,54 L314,54 M294,68 L310,68" fill="none" stroke="#231f1a" stroke-width="2"/>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 2. ВСТРОЕННЫЕ SVG-МЕДАЛЬОНЫ: ЛИЧНОСТИ (10) — БЕЗ ФАМИЛИЙ НА РИСУНКЕ
+    // =========================================================================
+    const SVG_PERSONS = {
+      vitte: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f2e7cf"/>
+        <circle cx="110" cy="90" r="54" fill="#d9b05b" stroke="#7d5b1a" stroke-width="3"/>
+        <circle cx="110" cy="90" r="44" fill="none" stroke="#7d5b1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M98,74 L122,74 M98,90 L118,90 M104,74 L104,108" stroke="#3a280a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="186" y1="68" x2="332" y2="68" stroke="#231f1a" stroke-width="3"/>
+        <line x1="186" y1="78" x2="332" y2="78" stroke="#231f1a" stroke-width="3"/>
+        <g stroke="#574a3c" stroke-width="2"><line x1="204" y1="64" x2="204" y2="82"/><line x1="236" y1="64" x2="236" y2="82"/><line x1="268" y1="64" x2="268" y2="82"/><line x1="300" y1="64" x2="300" y2="82"/></g>
+        <circle cx="258" cy="124" r="24" fill="#8b2626" fill-opacity="0.16" stroke="#8b2626" stroke-width="2"/>
+        <path d="M248,124 L256,132 L270,116" fill="none" stroke="#8b2626" stroke-width="3"/>
+      </svg>`,
+
+      stolypin: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f2e7cf"/>
+        <rect x="34" y="28" width="124" height="124" fill="#fcf8ef" stroke="#2b4c6b" stroke-width="2"/>
+        <line x1="34" y1="90" x2="158" y2="90" stroke="#2b4c6b" stroke-dasharray="4 3"/>
+        <polygon points="84,56 96,44 108,56 108,72 84,72" fill="#8b2626"/>
+        <rect x="192" y="64" width="136" height="58" rx="4" fill="#6b4c35" stroke="#231f1a" stroke-width="2"/>
+        <rect x="210" y="78" width="22" height="18" fill="#fcf8ef"/><rect x="288" y="78" width="22" height="18" fill="#fcf8ef"/>
+        <circle cx="222" cy="128" r="10" fill="#231f1a"/><circle cx="298" cy="128" r="10" fill="#231f1a"/>
+      </svg>`,
+
+      brusilov: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#efe3c8"/>
+        <path d="M195,18 Q175,90 205,162" fill="none" stroke="#2b4c6b" stroke-width="3" stroke-dasharray="6 4"/>
+        <g stroke="#8b2626" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M295,44 L135,44"/><path d="M148,36 L132,44 L148,52"/>
+          <path d="M295,90 L115,90"/><path d="M128,82 L112,90 L128,98"/>
+          <path d="M295,136 L140,136"/><path d="M153,128 L137,136 L153,144"/>
+        </g>
+      </svg>`,
+
+      lenin: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f3e8d0"/>
+        <circle cx="180" cy="90" r="64" fill="#8b2626" stroke="#231f1a" stroke-width="2.5"/>
+        <circle cx="180" cy="90" r="54" fill="none" stroke="#f9d959" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <!-- Свиток декретов и трибуна -->
+        <rect x="148" y="54" width="64" height="72" rx="4" fill="#fcf8ef" stroke="#231f1a" stroke-width="2"/>
+        <line x1="160" y1="74" x2="200" y2="74" stroke="#8b2626" stroke-width="3"/>
+        <line x1="160" y1="90" x2="200" y2="90" stroke="#231f1a" stroke-width="2"/>
+        <line x1="160" y1="104" x2="192" y2="104" stroke="#231f1a" stroke-width="2"/>
+      </svg>`,
+
+      frunze: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#efe3c8"/>
+        <path d="M160,40 L194,40 L246,92 L222,146 L144,154 L110,108 L154,70 Z" fill="#e2d0ad" stroke="#231f1a" stroke-width="2"/>
+        <line x1="148" y1="52" x2="204" y2="52" stroke="#2b4c6b" stroke-width="4"/>
+        <path d="M176,14 L176,92" stroke="#8b2626" stroke-width="4"/>
+        <path d="M166,78 L176,94 L186,78" fill="none" stroke="#8b2626" stroke-width="3.5"/>
+      </svg>`,
+
+      chicherin: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f3e8d0"/>
+        <rect x="75" y="24" width="210" height="132" rx="6" fill="#2b4c6b" stroke="#231f1a" stroke-width="2"/>
+        <rect x="87" y="36" width="186" height="108" fill="none" stroke="#d9b05b" stroke-width="1.5"/>
+        <circle cx="180" cy="90" r="24" fill="#8b2626" stroke="#fcf8ef" stroke-width="2"/>
+        <path d="M170,90 L190,90 M180,80 L180,100" stroke="#fcf8ef" stroke-width="2.5"/>
+      </svg>`,
+
+      sokolnikov: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f2e7cf"/>
+        <circle cx="180" cy="90" r="62" fill="#d9b05b" stroke="#7d5b1a" stroke-width="3"/>
+        <circle cx="180" cy="90" r="52" fill="none" stroke="#7d5b1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M180,58 L192,82 L218,86 L198,104 L204,130 L180,116 L156,130 L162,104 L142,86 L168,82 Z" fill="#8b2626"/>
+      </svg>`,
+
+      stakhanov: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#efe3c8"/>
+        <rect x="92" y="34" width="38" height="14" rx="3" fill="#231f1a"/>
+        <rect x="98" y="48" width="26" height="44" fill="#f9d959" stroke="#231f1a" stroke-width="2"/>
+        <rect x="88" y="92" width="46" height="44" rx="4" fill="#3b3129" stroke="#231f1a" stroke-width="2"/>
+        <!-- Перекрещённые кирки -->
+        <path d="M188,128 L266,50 M266,128 L188,50" stroke="#231f1a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M242,42 Q266,46 274,68" fill="none" stroke="#8b2626" stroke-width="5" stroke-linecap="round"/>
+        <path d="M212,42 Q188,46 180,68" fill="none" stroke="#8b2626" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+
+      zhukov: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#efe3c8"/>
+        <!-- Окружение (клещи) и звезда Героя -->
+        <path d="M100,44 Q180,16 250,64" fill="none" stroke="#8b2626" stroke-width="4" stroke-linecap="round"/>
+        <path d="M100,136 Q180,164 250,116" fill="none" stroke="#8b2626" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="180,58 189,80 212,82 194,96 200,118 180,106 160,118 166,96 148,82 171,80" fill="#d9b05b" stroke="#7d5b1a" stroke-width="2"/>
+      </svg>`,
+
+      roosevelt: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#f3e8d0"/>
+        <!-- Радиомикрофон и щит -->
+        <rect x="92" y="38" width="32" height="52" rx="16" fill="#2b4c6b" stroke="#231f1a" stroke-width="2"/>
+        <line x1="108" y1="90" x2="108" y2="142" stroke="#231f1a" stroke-width="4"/>
+        <line x1="84" y1="142" x2="132" y2="142" stroke="#231f1a" stroke-width="4"/>
+        <path d="M185,40 L275,40 L275,102 Q230,144 185,102 Z" fill="#2b4c6b" stroke="#231f1a" stroke-width="2"/>
+        <path d="M198,64 L262,64 M198,82 L262,82 M198,100 L262,100" stroke="#fcf8ef" stroke-width="3"/>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 3. БАЗЫ ДАННЫХ (СТРОГО 1900–1939 ГГ., КОДИФИКАТОР ФИПИ)
+    // =========================================================================
+    const PERIODS = [
+      { id: 'all', label: 'Весь период 1900–1939' },
+      { id: '1900-1914', label: '1900–1914' },
+      { id: '1914-1922', label: '1914–1922' },
+      { id: '1921-1929', label: '1921–1929' },
+      { id: '1929-1939', label: '1929–1939' }
+    ];
+
+    const CULTURE_DB = [
+      { id: 'cul1', period: '1914-1922', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'malevich', caption: 'Иллюстрация № 1 · 1915 год', question: 'Кто является автором этого произведения, ставшего манифестом супрематизма?', options: ['К. С. Малевич', 'В. В. Кандинский', 'М. З. Шагал', 'П. Н. Филонов'], correct: 0, explanation: '«Чёрный квадрат» К. С. Малевича был впервые представлен на выставке «0,10» в Петрограде в декабре 1915 г.' },
+      { id: 'cul2', period: '1900-1914', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'shekhtel', caption: 'Иллюстрация № 2 · Москва, 1900–1903 гг.', question: 'Назовите архитектора этого особняка (особняк С. П. Рябушинского) и его стиль:', options: ['Ф. О. Шехтель, модерн', 'А. В. Щусев, конструктивизм', 'К. С. Мельников, модерн', 'К. А. Тон, русско-византийский стиль'], correct: 0, explanation: 'Фёдор Шехтель — главный мастер русского модерна (особняк Рябушинского, Ярославский вокзал, здание МХТ).' },
+      { id: 'cul3', period: '1900-1914', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'petrov_vodkin', caption: 'Иллюстрация № 3 · Живопись, 1912 год', question: 'Кто написал эту знаменитую картину («Купание красного коня», 1912)?', options: ['К. С. Петров-Водкин', 'Б. М. Кустодиев', 'В. А. Серов', 'М. А. Врубель'], correct: 0, explanation: 'Кузьма Петров-Водкин создал «Купание красного коня» в 1912 г., используя приём сферической перспективы и традиции древнерусской иконописи.' },
+      { id: 'cul4', period: '1914-1922', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'tatlin', caption: 'Иллюстрация № 4 · Архитектурный проект, 1919–1920 гг.', question: 'Кто является автором этого авангардного проекта памятника III Интернационалу?', options: ['В. Е. Татлин', 'В. Г. Шухов', 'К. С. Мельников', 'Б. М. Иофан'], correct: 0, explanation: '«Башня Татлина» (1919–1920) — нереализованный проект-символ конструктивизма и русского авангарда.' },
+      { id: 'cul5', period: '1914-1922', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'moor', caption: 'Иллюстрация № 5 · Агитационный плакат, 1920 год', question: 'Кто создал знаменитый плакат Гражданской войны «Ты записался добровольцем?»?', options: ['Д. С. Моор (Орлов)', 'И. М. Тоидзе', 'Эль Лисицкий', 'А. А. Дейнека'], correct: 0, explanation: 'Дмитрий Моор создал этот плакат в 1920 г. Не путайте с И. М. Тоидзе, автором плаката «Родина-мать зовёт!» (1941).' },
+      { id: 'cul6', period: '1929-1939', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'mausoleum', caption: 'Иллюстрация № 6 · Красная площадь, 1930 год', question: 'Кто является архитектором каменного Мавзолея В. И. Ленина?', options: ['А. В. Щусев', 'Б. М. Иофан', 'Ф. О. Шехтель', 'В. А. Веснин'], correct: 0, explanation: 'Алексей Щусев спроектировал сначала деревянный (1924), а затем гранитный Мавзолей (1930).' },
+      { id: 'cul7', period: '1921-1929', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'melnikov', caption: 'Иллюстрация № 7 · Москва, 1927–1929 гг.', question: 'К какому архитектурному стилю относится этот жилой дом-цилиндр К. С. Мельникова?', options: ['Конструктивизм', 'Модерн', 'Сталинский ампир', 'Классицизм'], correct: 0, explanation: 'Дом-мастерская К. С. Мельникова (два цилиндра с шестиугольными окнами, 1927–1929) — эталон советского конструктивизма.' },
+      { id: 'cul8', period: '1929-1939', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'metro', caption: 'Иллюстрация № 8 · Открытие 15 мая 1935 года', question: 'В годы какой пятилетки была открыта первая очередь Московского метрополитена?', options: ['Второй пятилетки (1933–1937)', 'Первой пятилетки (1928–1932)', 'Третьей пятилетки (1938–1942)', 'В период НЭПа (1921–1928)'], correct: 0, explanation: 'Первая линия Московского метро открылась 15 мая 1935 года — это один из главных символов второй пятилетки.' },
+      { id: 'cul9', period: '1929-1939', mode: 'culture', taskRef: 'Культура · Задание 7', svgKey: 'mukhina', caption: 'Иллюстрация № 9 · Всемирная выставка в Париже, 1937 год', question: 'Кто является автором скульптуры «Рабочий и колхозница» (1937)?', options: ['В. И. Мухина', 'Е. В. Вучетич', 'С. Т. Конёнков', 'Н. В. Томский'], correct: 0, explanation: 'Вера Мухина создала «Рабочего и колхозницу» (нержавеющая сталь) для советского павильона в Париже в 1937 г.' },
+      { id: 'cul10', period: '1929-1939', mode: 'culture', taskRef: 'Культура и экономика · 1932 год', svgKey: 'dneproges', caption: 'Иллюстрация № 10 · Крупнейшая стройка индустриализации', question: 'Какой объект, ставший символом Первой пятилетки (1928–1932), изображён на схеме?', options: ['ДнепроГЭС (Днепровская гидроэлектростанция)', 'Волго-Донской судоходный канал', 'Братская ГЭС', 'Байкало-Амурская магистраль'], correct: 0, explanation: 'ДнепроГЭС был торжественно открыт в октябре 1932 года и стал главным символом Первой пятилетки.' }
+    ];
+
+    const PERSONS_DB = [
+      { id: 'per1', period: '1900-1914', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'vitte', caption: 'Архивное досье № 1 · 1897–1906 гг.', facts: ['Провёл денежную реформу с введением золотого стандарта (1897).', 'Возглавлял делегацию на переговорах в Портсмуте (1905), получив прозвище «граф Полусахалинский».', 'Подготовил текст Манифеста 17 октября 1905 года.'], question: 'Определите государственного деятеля по досье:', options: ['С. Ю. Витте', 'П. А. Столыпин', 'И. Л. Горемыкин', 'В. Н. Коковцов'], correct: 0, explanation: 'Сергей Юльевич Витте — министр финансов и первый председатель Совета министров Российской империи.' },
+      { id: 'per2', period: '1900-1914', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'stolypin', caption: 'Архивное досье № 2 · 1906–1911 гг.', facts: ['Инициатор указа от 9 ноября 1906 г. о свободном выходе крестьян из общины.', 'Поощрял создание хуторов, отрубов и переселение крестьян за Урал.', 'Смертельно ранен в Киевском оперном театре в 1911 году.'], question: 'Определите государственного деятеля по досье:', options: ['П. А. Столыпин', 'С. Ю. Витте', 'Г. Е. Львов', 'А. Ф. Керенский'], correct: 0, explanation: 'Пётр Аркадьевич Столыпин проводил масштабную аграрную реформу (1906–1911).' },
+      { id: 'per3', period: '1914-1922', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'brusilov', caption: 'Архивное досье № 3 · Первая мировая война', facts: ['Командовал Юго-Западным фронтом русской армии в 1916 году.', 'Применил новую тактику одновременного прорыва на нескольких участках фронта.', 'В 1920 году перешёл на службу в Красную армию.'], question: 'Определите военачальника по досье:', options: ['А. А. Брусилов', 'Л. Г. Корнилов', 'Н. Н. Юденич', 'А. В. Самсонов'], correct: 0, explanation: 'Алексей Алексеевич Брусилов осуществил знаменитый Брусиловский прорыв летом 1916 г.' },
+      { id: 'per4', period: '1914-1922', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'lenin', caption: 'Архивное досье № 4 · 1917–1924 гг.', facts: ['Автор «Апрельских тезисов» (1917), провозгласивших курс на социалистическую революцию.', 'Возглавил первое советское правительство — Совет народных комиссаров (СНК).', 'Обосновал переход от военного коммунизма к НЭПу на X съезде РКП(б).'], question: 'Определите политического деятеля по досье:', options: ['В. И. Ленин', 'Л. Д. Троцкий', 'Я. М. Свердлов', 'И. В. Сталин'], correct: 0, explanation: 'Владимир Ильич Ленин — лидер партии большевиков и первый председатель СНК РСФСР и СССР.' },
+      { id: 'per5', period: '1914-1922', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'frunze', caption: 'Архивное досье № 5 · Гражданская война', facts: ['Командовал Южным фронтом Красной армии осенью 1920 года.', 'Руководил штурмом Перекопа и переходом через Сиваш при разгроме П. Н. Врангеля в Крыму.', 'Провёл военную реформу 1924–1925 годов.'], question: 'Определите военачальника по досье:', options: ['М. В. Фрунзе', 'М. Н. Тухачевский', 'С. М. Будённый', 'В. К. Блюхер'], correct: 0, explanation: 'Михаил Васильевич Фрунзе возглавил разгром белых войск Врангеля в Крыму в ноябре 1920 г.' },
+      { id: 'per6', period: '1921-1929', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'chicherin', caption: 'Архивное досье № 6 · Дипломатия 1920-х гг.', facts: ['Народный комиссар иностранных дел в 1918–1930 годах.', 'Возглавлял советскую делегацию на Генуэзской конференции (1922).', 'Подписал Рапалльский договор с Германией, выведя РСФСР из изоляции.'], question: 'Определите дипломата по досье:', options: ['Г. В. Чичерин', 'М. М. Литвинов', 'В. М. Молотов', 'А. М. Коллонтай'], correct: 0, explanation: 'Георгий Васильевич Чичерин обеспечил прорыв дипломатической блокады Советской России в 1922–1924 гг.' },
+      { id: 'per7', period: '1921-1929', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'sokolnikov', caption: 'Архивное досье № 7 · Финансы НЭПа', facts: ['Народный комиссар финансов в 1922–1926 годах.', 'Провёл денежную реформу 1922–1924 годов, остановившую гиперинфляцию.', 'Ввёл твёрдую валюту — обеспеченный золотом червонец.'], question: 'Определите государственного деятеля по досье:', options: ['Г. Я. Сокольников', 'Н. И. Бухарин', 'А. И. Рыков', 'В. В. Куйбышев'], correct: 0, explanation: 'Григорий Яковлевич Сокольников стабилизировал советские финансы в период НЭПа.' },
+      { id: 'per8', period: '1929-1939', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'stakhanov', caption: 'Архивное досье № 8 · Вторая пятилетка', facts: ['Забойщик шахты «Центральная-Ирмино» в Донбассе.', 'В ночь на 31 августа 1935 года добыл 102 тонны угля (14 норм за смену).', 'Дал имя массовому движению передовиков производства в СССР.'], question: 'Определите историческую личность по досье:', options: ['А. Г. Стаханов', 'П. Ф. Кривонос', 'А. Х. Бусыгин', 'Н. А. Изотов'], correct: 0, explanation: 'Алексей Григорьевич Стаханов стал символом ударного труда второй пятилетки.' },
+      { id: 'per9', period: '1929-1939', mode: 'persons', taskRef: 'Досье · Задание 5', svgKey: 'zhukov', caption: 'Архивное досье № 9 · Дальний Восток, 1939 год', facts: ['Летом 1939 года командовал 1-й армейской группой в Монголии.', 'Окружил и разгромил японские войска в боях на реке Халхин-Гол.', 'Получил звание Героя Советского Союза в августе 1939 года.'], question: 'Определите полководца по досье:', options: ['Г. К. Жуков', 'В. К. Блюхер', 'К. Е. Ворошилов', 'С. К. Тимошенко'], correct: 0, explanation: 'Георгий Константинович Жуков одержал победу на Халхин-Голе (май–сентябрь 1939 г.).' },
+      { id: 'per10', period: '1929-1939', mode: 'persons', taskRef: 'Досье · Всеобщая история', svgKey: 'roosevelt', caption: 'Архивное досье № 10 · США, 1933 год', facts: ['32-й президент США, вступивший в должность в разгар Великой депрессии.', 'Провозгласил политику «Нового курса» с активным госрегулированием экономики.', 'Обращался к гражданам по радио в знаменитых «Беседах у камина».'], question: 'Определите зарубежного политика по досье:', options: ['Ф. Д. Рузвельт', 'Г. Гувер', 'В. Вильсон', 'У. Черчилль'], correct: 0, explanation: 'Франклин Делано Рузвельт вывел США из Великой депрессии и установил дипотношения с СССР в ноябре 1933 г.' }
+    ];
+
+    const DOCS_DB = [
+      {
+        id: 'doc1', period: '1900-1914', mode: 'docs', taskRef: 'Архив документов · 1905 год',
+        docMeta: 'Фонд № 1 · Высочайший манифест',
+        docHtml: '«Даровать населению <mark class="doc-marker">незыблемые основы гражданской свободы</mark> на началах действительной неприкосновенности личности, свободы совести, слова, собраний и союзов... Установить как незыблемое правило, чтобы <mark class="doc-marker">никакой закон не мог воспринять силу без одобрения Государственной Думы</mark>.»',
+        question: 'Укажите название и дату этого документа:',
+        options: ['Манифест «Об усовершенствовании государственного порядка», 17 октября 1905 г.', 'Указ о роспуске II Государственной думы, 3 июня 1907 г.', 'Основные государственные законы, апрель 1906 г.', 'Отречение Николая II, 2 марта 1917 г.'],
+        correct: 0,
+        explanation: 'На ЕГЭ этот документ безошибочно узнаётся по формулам «незыблемые основы гражданской свободы» и «никакой закон... без одобрения Государственной Думы».'
+      },
+      {
+        id: 'doc2', period: '1900-1914', mode: 'docs', taskRef: 'Архив документов · 1906 год',
+        docMeta: 'Фонд № 2 · Правительственный указ',
+        docHtml: '«Каждый домохозяин, владеющий надельной землёй на общинном праве, может во всякое время <mark class="doc-marker">требовать укрепления за собой в личную собственность</mark> причитающейся ему части... <mark class="doc-marker">Выделения участков к одному месту</mark>...»',
+        question: 'С именем какого государственного деятеля связан этот указ от 9 ноября 1906 года?',
+        options: ['П. А. Столыпин', 'С. Ю. Витте', 'Н. А. Милютин', 'А. И. Гучков'],
+        correct: 0,
+        explanation: 'Маркеры «укрепление в личную собственность» из общинного владения и «выделение к одному месту» (отруба и хутора) — это начало Столыпинской аграрной реформы.'
+      },
+      {
+        id: 'doc3', period: '1914-1922', mode: 'docs', taskRef: 'Архив документов · 1917 год',
+        docMeta: 'Фонд № 3 · II Всероссийский съезд Советов',
+        docHtml: '«Рабочее и крестьянское правительство... предлагает всем воюющим народам и их правительствам начать немедленно переговоры о <mark class="doc-marker">справедливом демократическом мире</mark>... Таковым миром правительство считает немедленный <mark class="doc-marker">мир без аннексий</mark> и <mark class="doc-marker">без контрибуций</mark>.»',
+        question: 'Назовите этот документ и дату его принятия:',
+        options: ['Декрет о мире, 26 октября 1917 г.', 'Брестский мирный договор, 3 марта 1918 г.', 'Нота П. Н. Милюкова, апрель 1917 г.', 'Декларация прав трудящегося и эксплуатируемого народа, январь 1918 г.'],
+        correct: 0,
+        explanation: 'Ключевая формула «мир без аннексий и без контрибуций» — главный маркер Декрета о мире, принятого на II съезде Советов.'
+      },
+      {
+        id: 'doc4', period: '1914-1922', mode: 'docs', taskRef: 'Архив документов · 1918 год',
+        docMeta: 'Фонд № 4 · Мирный договор',
+        docHtml: '«Россия, с одной стороны, и Германия, Австро-Венгрия, Болгария и Турция — с другой, объявляют, что <mark class="doc-marker">состояние войны между ними прекращено</mark>... Россия сделает всё от неё зависящее, чтобы обеспечить скорейшее очищение провинций Восточной Анатолии... <mark class="doc-marker">Эстляндия и Лифляндия также незамедлительно очищаются от русских войск</mark>.»',
+        question: 'О каком мирном договоре идёт речь в документе?',
+        options: ['Брестский мирный договор (3 марта 1918 г.)', 'Версальский мирный договор (28 июня 1919 г.)', 'Рапалльский договор (16 апреля 1922 г.)', 'Рижский мирный договор (18 марта 1921 г.)'],
+        correct: 0,
+        explanation: 'Упоминание Четверного союза (Германия, Австро-Венгрия, Болгария, Турция) и вывод русских войск из Эстляндии и Лифляндии — маркеры Брестского мира.'
+      },
+      {
+        id: 'doc5', period: '1914-1922', mode: 'docs', taskRef: 'Архив документов · 1921 год',
+        docMeta: 'Фонд № 5 · Резолюция партийного съезда',
+        docHtml: '«Для обеспечения правильного и спокойного ведения хозяйства на основе более свободного распоряжения земледельцем своими хозяйственными ресурсами... <mark class="doc-marker">развёрстка как способ государственных заготовок продовольствия заменяется натуральным налогом</mark>.»',
+        question: 'На каком съезде было принято это решение, положившее начало НЭПу?',
+        options: ['X съезд РКП(б), март 1921 г.', 'XIV съезд ВКП(б), декабрь 1925 г.', 'XV съезд ВКП(б), декабрь 1927 г.', 'VIII съезд РКП(б), март 1919 г.'],
+        correct: 0,
+        explanation: 'Замена продразвёрстки натуральным налогом (продналогом) была утверждена на X съезде РКП(б) в марте 1921 года.'
+      },
+      {
+        id: 'doc6', period: '1921-1929', mode: 'docs', taskRef: 'Архив документов · 1922 год',
+        docMeta: 'Фонд № 6 · Международный договор',
+        docHtml: '«Германское Правительство и Правительство <mark class="doc-marker">РСФСР</mark> взаимно <mark class="doc-marker">отказываются от возмещения своих военных расходов</mark>, равно как и от возмещения военных убытков... <mark class="doc-marker">Дипломатические и консульские отношения</mark> немедленно возобновляются.»',
+        question: 'Какой договор процитирован в этом отрывке?',
+        options: ['Рапалльский договор (16 апреля 1922 г.)', 'Брестский мирный договор (3 марта 1918 г.)', 'Договор о ненападении между СССР и Германией (23 августа 1939 г.)', 'Версальский мирный договор (1919 г.)'],
+        correct: 0,
+        explanation: 'Упоминание «РСФСР» (СССР создан позже — в декабре 1922 г.) и взаимный отказ от военных убытков с Германией — маркеры Рапалльского договора.'
+      },
+      {
+        id: 'doc7', period: '1929-1939', mode: 'docs', taskRef: 'Архив документов · 1930 год',
+        docMeta: 'Фонд № 7 · Газета «Правда», 2 марта 1930 г.',
+        docHtml: '«Нельзя насаждать колхозы силой. Это было бы глупо и реакционно. Колхозное движение должно опираться на <mark class="doc-marker">активную поддержку со стороны основных масс крестьянства</mark>... <mark class="doc-marker">Успехи имеют и свою теневую сторону</mark>...»',
+        question: 'Как называется эта статья И. В. Сталина, временно сбившая волну перегибов коллективизации?',
+        options: ['«Головокружение от успехов»', '«Год великого перелома»', '«О задачах хозяйственников»', '«О правом уклоне в ВКП(б)»'],
+        correct: 0,
+        explanation: 'Фразы «нельзя насаждать колхозы силой» и «теневая сторона успехов» — прямые маркеры статьи «Головокружение от успехов» (март 1930 г.).'
+      },
+      {
+        id: 'doc8', period: '1929-1939', mode: 'docs', taskRef: 'Архив документов · 1938 год',
+        docMeta: 'Фонд № 8 · Соглашение четырёх держав',
+        docHtml: '«Германия, Соединённое Королевство, Франция и Италия... согласились на следующие условия, регулирующие <mark class="doc-marker">уступку Судетско-немецкой области</mark>... <mark class="doc-marker">Эвакуация чехословацких войск</mark> начинается 1 октября и должна быть закончена к 10 октября.»',
+        question: 'О каком соглашении сентября 1938 года идёт речь?',
+        options: ['Мюнхенское соглашение', 'Аншлюс Австрии', 'Антикоминтерновский пакт', 'Пакт Бриана–Келлога'],
+        correct: 0,
+        explanation: 'Участие четырёх держав (без СССР и Чехословакии) и уступка Судетской области — маркеры Мюнхенского соглашения (29–30 сентября 1938 г.).'
+      },
+      {
+        id: 'doc9', period: '1929-1939', mode: 'docs', taskRef: 'Архив документов · 1939 год',
+        docMeta: 'Фонд № 9 · Межгосударственный договор',
+        docHtml: '«Обе Договаривающиеся Стороны обязуются <mark class="doc-marker">воздерживаться от всякого насилия, от всякого агрессивного действия и всякого нападения</mark> в отношении друг друга... Договор заключается сроком на <mark class="doc-marker">десять лет</mark>. Москва, <mark class="doc-marker">23 августа 1939 года</mark>.»',
+        question: 'Какое неофициальное название получил этот договор между СССР и Германией?',
+        options: ['Пакт Молотова–Риббентропа', 'Рапалльский договор', 'Антикоминтерновский пакт', 'Пакт Бриана–Келлога'],
+        correct: 0,
+        explanation: 'Договор о ненападении сроком на 10 лет от 23 августа 1939 года с секретным дополнительным протоколом известен как пакт Молотова–Риббентропа.'
+      }
+    ];
+
+    const TEST_DB = [
+      { id: 't1', period: '1900-1914', mode: 'test', taskRef: 'Россия · 1904–1905', question: 'Какое морское сражение мая 1905 года предопределило исход Русско-японской войны?', options: ['Цусимское сражение', 'Оборона Порт-Артура', 'Сражение при Мукдене', 'Бой крейсера «Варяг» у Чемульпо'], correct: 0, explanation: 'В Цусимском сражении (14–15 мая 1905 г.) была разгромлена 2-я Тихоокеанская эскадра З. П. Рожественского.' },
+      { id: 't2', period: '1900-1914', mode: 'test', taskRef: 'Россия · 1905–1907', question: 'Какое событие 3 июня 1907 года принято считать окончанием Первой российской революции?', options: ['Роспуск II Государственной думы и издание нового избирательного закона', 'Издание Манифеста 17 октября', 'Подавление Декабрьского восстания в Москве', 'Ленский расстрел'], correct: 0, explanation: 'Третьеиюньский переворот (3 июня 1907 г.) изменил избирательный закон без согласия Думы и завершил революцию 1905–1907 гг.' },
+      { id: 't3', period: '1900-1914', mode: 'test', taskRef: 'Всеобщая · 1904–1907', question: 'Подписание какого соглашения в 1907 году окончательно завершило оформление блока Антанта?', options: ['Англо-русское соглашение', 'Англо-французское соглашение (1904)', 'Франко-русская военная конвенция (1892)', 'Тройственный союз'], correct: 0, explanation: 'Антанта оформилась в три этапа: 1891–1893 (Россия–Франция), 1904 (Англия–Франция), 1907 (Англия–Россия).' },
+      { id: 't4', period: '1900-1914', mode: 'test', taskRef: 'Всеобщая · 1911–1912', question: 'Каков был главный итог Синьхайской революции в Китае (1911–1912)?', options: ['Свержение династии Цин и провозглашение Китайской Республики', 'Провозглашение КНР во главе с Мао Цзэдуном', 'Начало реформ Мэйдзи', 'Подавление восстания ихэтуаней'], correct: 0, explanation: 'Синьхайская революция (лидер Сунь Ятсен) ликвидировала монархию в Китае. КНР была создана позже — в 1949 г.' },
+      { id: 't5', period: '1914-1922', mode: 'test', taskRef: 'Всеобщая · ПМВ 1914', question: 'Какое сражение сентября 1914 года сорвало германский «план Шлиффена» на Западном фронте?', options: ['Битва на Марне', 'Верденская битва', 'Битва на Сомме', 'Битва у реки Ипр'], correct: 0, explanation: 'В битве на Марне (сентябрь 1914 г.) англо-французские войска остановили наступление Германии на Париж.' },
+      { id: 't6', period: '1914-1922', mode: 'test', taskRef: 'Всеобщая · ПМВ 1916', question: 'В ходе какого сражения 1916 года Великобритания впервые в истории применила танки?', options: ['Битва на Сомме', 'Битва у реки Ипр', 'Верденская битва', 'Ютландское сражение'], correct: 0, explanation: 'У реки Ипр (1915) впервые применили химическое оружие, а на Сомме (сентябрь 1916) — первые танки.' },
+      { id: 't7', period: '1914-1922', mode: 'test', taskRef: 'Россия · 1917', question: 'Какое последствие имело выступление генерала Л. Г. Корнилова в августе 1917 года?', options: ['Резкий рост авторитета большевиков и большевизация Советов', 'Подписание Брестского мира', 'Отречение Николая II', 'Переход к НЭПу'], correct: 0, explanation: 'После провала выступления Корнилова большевики получили большинство в Петроградском и Московском советах.' },
+      { id: 't8', period: '1914-1922', mode: 'test', taskRef: 'Всеобщая · 1918', question: 'Какое событие 11 ноября 1918 года завершило боевые действия Первой мировой войны?', options: ['Подписание Компьенского перемирия', 'Подписание Версальского мирного договора', 'Подписание Брестского мира', 'Вступление США в войну'], correct: 0, explanation: 'Компьенское перемирие (11 ноября 1918 г.) завершило ПМВ; Версальский мир был подписан 28 июня 1919 г.' },
+      { id: 't9', period: '1914-1922', mode: 'test', taskRef: 'РСФСР · 1921', question: 'Какое восстание марта 1921 года ускорило отказ от военного коммунизма и переход к НЭПу?', options: ['Кронштадтское восстание моряков', 'Восстание левых эсеров в Москве', 'Выступление Чехословацкого корпуса', 'Ярославское восстание'], correct: 0, explanation: 'Кронштадтское восстание (март 1921) под лозунгом «За Советы без большевиков!» и Тамбовское восстание показали кризис военного коммунизма.' },
+      { id: 't10', period: '1921-1929', mode: 'test', taskRef: 'Всеобщая · 1921–1922', question: 'Какая конференция 1921–1922 годов закрепила соотношение морских вооружений и баланс сил в Азиатско-Тихоокеанском регионе?', options: ['Вашингтонская конференция', 'Парижская мирная конференция', 'Генуэзская конференция', 'Мюнхенская конференция'], correct: 0, explanation: 'Вашингтонская конференция дополнила Парижскую, завершив создание Версальско-Вашингтонской системы.' },
+      { id: 't11', period: '1921-1929', mode: 'test', taskRef: 'Всеобщая · 1922', question: 'С каким событием октября 1922 года связан приход Б. Муссолини к власти в Италии?', options: ['«Поход на Рим» чернорубашечников', '«Пивной путч» в Мюнхене', 'Поджог Рейхстага', 'Мятеж в Испанском Марокко'], correct: 0, explanation: '«Поход на Рим» (октябрь 1922 г.) привёл к назначению Муссолини премьер-министром Италии.' },
+      { id: 't12', period: '1921-1929', mode: 'test', taskRef: 'СССР · 1922', question: 'Какие четыре республики подписали Договор об образовании СССР 30 декабря 1922 года?', options: ['РСФСР, УССР, БССР и ЗСФСР', 'РСФСР, УССР, БССР и Казахская ССР', 'РСФСР, Грузия, Армения и Азербайджан', 'РСФСР, УССР, БССР и Узбекская ССР'], correct: 0, explanation: 'Грузия, Армения и Азербайджан вошли в СССР в 1922 г. единой федерацией — ЗСФСР.' },
+      { id: 't13', period: '1921-1929', mode: 'test', taskRef: 'СССР · 1925–1927', question: 'На каких съездах ВКП(б) были приняты курсы на индустриализацию (1925) и коллективизацию (1927)?', options: ['XIV и XV съезды ВКП(б)', 'X и XII съезды РКП(б)', 'XVI и XVII съезды ВКП(б)', 'XVIII и XIX съезды'], correct: 0, explanation: 'XIV съезд (декабрь 1925) — индустриализация; XV съезд (декабрь 1927) — коллективизация.' },
+      { id: 't14', period: '1929-1939', mode: 'test', taskRef: 'Всеобщая · 1929', question: 'С какого события октября 1929 года началась Великая депрессия?', options: ['Крах на Нью-Йоркской фондовой бирже', 'Приход А. Гитлера к власти', 'Подписание «плана Дауэса»', 'Начало «Нового курса» Рузвельта'], correct: 0, explanation: 'Биржевой крах октября 1929 г. в США запустил мировой экономический кризис 1929–1933 гг.' },
+      { id: 't15', period: '1929-1939', mode: 'test', taskRef: 'Всеобщая · 1936', question: 'Какая коалиция левых сил победила на выборах во Франции (Л. Блюм) и в Испании в 1936 году?', options: ['Народный фронт', 'Антикоминтерновский пакт', 'Антанта', 'Малая Антанта'], correct: 0, explanation: 'Народный фронт стал объединением антифашистских сил в Европе в середине 1930-х гг.' },
+      { id: 't16', period: '1929-1939', mode: 'test', taskRef: 'Всеобщая · 1936', question: 'Какие две страны изначально подписали Антикоминтерновский пакт в ноябре 1936 года?', options: ['Германия и Япония', 'Германия и Италия', 'Италия и Испания', 'Германия и Испания'], correct: 0, explanation: 'В 1936 г. пакт подписали Германия и Япония, а Италия присоединилась к нему в ноябре 1937 г.' },
+      { id: 't17', period: '1929-1939', mode: 'test', taskRef: 'Всеобщая · 1938', question: 'Какое событие произошло в марте 1938 года, за полгода до Мюнхенского соглашения?', options: ['Аншлюс (присоединение) Австрии к нацистской Германии', 'Нападение Германии на Польшу', 'Начало Гражданской войны в Испании', 'Ввод войск в Рейнскую область'], correct: 0, explanation: 'В марте 1938 г. Германия осуществила аншлюс Австрии, а в сентябре 1938 г. подписала Мюнхенское соглашение.' },
+      { id: 't18', period: '1929-1939', mode: 'test', taskRef: 'Всеобщая · 1939', question: 'Какое событие 1 сентября 1939 года положило начало Второй мировой войне?', options: ['Нападение Германии на Польшу', 'Подписание пакта Молотова–Риббентропа', 'Начало Советско-финляндской войны', 'Нападение Японии на Пёрл-Харбор'], correct: 0, explanation: '1 сентября 1939 г. Германия напала на Польшу; 3 сентября Великобритания и Франция объявили Германии войну.' }
+    ];
+
+    const CHRONO_DB = [
+      { id: 'ch1', period: '1900-1914', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Подписание Портсмутского мирного договора', year: '1905' }, { text: 'Окончательное оформление Антанты (англо-русское соглашение)', year: '1907' }, { text: 'Начало Синьхайской революции в Китае (Всеобщая история)', year: '1911' }], explanation: '1905 (Портсмут) → 1907 (Антанта) → 1911 (Синьхайская революция).' },
+      { id: 'ch2', period: '1914-1922', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Битва на Марне во Франции (Всеобщая история)', year: 'сентябрь 1914' }, { text: 'Первое применение химического оружия у реки Ипр (Всеобщая история)', year: 'апрель 1915' }, { text: 'Брусиловский прорыв на Юго-Западном фронте', year: 'май 1916' }], explanation: '1914 (Марна) → 1915 (Ипр) → 1916 (Брусиловский прорыв).' },
+      { id: 'ch3', period: '1914-1922', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Вступление США в Первую мировую войну (Всеобщая история)', year: 'апрель 1917' }, { text: 'Подписание Брестского мирного договора', year: 'март 1918' }, { text: 'Подписание Компьенского перемирия (Всеобщая история)', year: 'ноябрь 1918' }], explanation: 'Апрель 1917 (США) → март 1918 (Брест) → ноябрь 1918 (Компьен).' },
+      { id: 'ch4', period: '1914-1922', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Подписание Версальского мирного договора (Всеобщая история)', year: 'июнь 1919' }, { text: 'Разгром армии П. Н. Врангеля в Крыму (М. В. Фрунзе)', year: 'ноябрь 1920' }, { text: 'X съезд РКП(б) — переход к НЭПу', year: 'март 1921' }], explanation: '1919 (Версаль) → 1920 (Крым) → 1921 (X съезд РКП(б)).' },
+      { id: 'ch5', period: '1921-1929', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Подписание Рапалльского договора РСФСР и Германии', year: 'апрель 1922' }, { text: '«Поход на Рим» Б. Муссолини (Всеобщая история)', year: 'октябрь 1922' }, { text: 'XIV съезд ВКП(б) — курс на индустриализацию', year: 'декабрь 1925' }], explanation: 'Апрель 1922 (Рапалло) → октябрь 1922 («Поход на Рим») → декабрь 1925 (XIV съезд).' },
+      { id: 'ch6', period: '1921-1929', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Принятие «плана Дауэса» (Всеобщая история)', year: '1924' }, { text: 'XV съезд ВКП(б) — курс на коллективизацию', year: '1927' }, { text: 'Крах на Нью-Йоркской бирже — начало Великой депрессии (Всеобщая история)', year: 'октябрь 1929' }], explanation: '1924 (План Дауэса) → 1927 (XV съезд) → 1929 (Великая депрессия).' },
+      { id: 'ch7', period: '1929-1939', mode: 'chrono', taskRef: 'Хронология · Задание 2', items: [{ text: 'Начало «Нового курса» Ф. Д. Рузвельта в США (Всеобщая история)', year: '1933' }, { text: 'Вступление СССР в Лигу Наций', year: '1934' }, { text: 'Начало Гражданской войны в Испании (Всеобщая история)', year: '1936' }], explanation: '1933 («Новый курс») → 1934 (Лига Наций) → 1936 (Испания).' },
+      { id: 'ch8', period: '1929-1939', mode: 'chrono', taskRef: 'Хронология · Задание 2 (по месяцам)', items: [{ text: 'Аншлюс Австрии Германией (Всеобщая история)', year: 'март 1938' }, { text: 'Подписание пакта Молотова–Риббентропа', year: '23 августа 1939' }, { text: 'Нападение Германии на Польшу — начало ВМВ (Всеобщая история)', year: '1 сентября 1939' }], explanation: 'Март 1938 (Аншлюс) → 23 августа 1939 (Пакт) → 1 сентября 1939 (Начало ВМВ).' }
+    ];
+
+    const C21_DB = [
+      { id: 'k1', period: '1914-1922', mode: 'c21', taskRef: 'Задание 21 · Влияние ПМВ на монархии', question: 'Тяжёлые последствия Первой мировой войны привели к революциям и падению монархий в воевавших империях. Приведите аргументы для России и Германии.', ru: '🇷🇺 Россия: Затянувшаяся война вызвала экономическую разруху, перебои с хлебом в Петрограде и кризис власти, что привело к Февральской революции 1917 г. и отречению Николая II.', world: '🇩🇪 Германия: Военное истощение и поражение осенью 1918 г. вызвали восстание в Киле и Ноябрьскую революцию 1918 г., приведшую к отречению кайзера Вильгельма II и созданию Веймарской республики.' },
+      { id: 'k2', period: '1929-1939', mode: 'c21', taskRef: 'Задание 21 · Госрегулирование в 1930-е', question: 'В 1930-е годы и в СССР, и в США существенно усилилась роль государства в регулировании экономики. Приведите аргументы для обеих стран.', ru: '🇷🇺 СССР: В ходе индустриализации государство полностью подчинило экономику директивным пятилетним планам (Госплан), централизованно строя промышленные гиганты (ДнепроГЭС, Магнитка).', world: '🇺🇸 США: Для выхода из Великой депрессии Ф. Д. Рузвельт в 1933 г. начал «Новый курс»: госконтроль над банками, регулирование цен и квот (NIRA, AAA) и масштабные общественные работы.' },
+      { id: 'k3', period: '1921-1929', mode: 'c21', taskRef: 'Задание 21 · Выход из изоляции (Рапалло)', question: 'В начале 1920-х годов международная изоляция и давление Антанты подтолкнули РСФСР и Германию к сближению. Обоснуйте для обеих стран.', ru: '🇷🇺 РСФСР: Непризнанная Антантой Советская Россия столкнулась в Генуе (1922) с требованием уплаты царских долгов. Рапалльский договор (апрель 1922) прорвал дипломатическую блокаду.', world: '🇩🇪 Германия: Обременённая репарациями по Версальскому миру (1919), Веймарская Германия через Рапалльский договор восстановила дипотношения с РСФСР и отказалась от взаимных претензий.' },
+      { id: 'k4', period: '1921-1929', mode: 'c21', taskRef: 'Задание 21 · Политическая радикализация', question: 'Социально-экономические потрясения 1920–1930-х годов способствовали установлению жёстких авторитарных и тоталитарных режимов в Европе. Приведите аргументы для СССР и Германии/Италии.', ru: '🇷🇺 СССР: Свёртывание НЭПа, форсированная индустриализация и коллективизация сопровождались усилением партийно-государственного контроля, складыванием режима личной власти И. В. Сталина и репрессиями 1930-х гг.', world: '🇩🇪 Германия / 🇮🇹 Италия: Послевоенный кризис привёл к власти Б. Муссолини в Италии (1922), а Великая депрессия 1929–1933 гг. обеспечила приход к власти НСДАП и А. Гитлера в Германии (1933) с ликвидацией демократии.' },
+      { id: 'k5', period: '1929-1939', mode: 'c21', taskRef: 'Задание 21 · Гражданская война в Испании', question: 'Гражданская война в Испании (1936–1939) отразила острое противостояние великих держав Европы накануне Второй мировой войны. Аргументируйте для СССР и Германии/Италии.', ru: '🇷🇺 СССР: Поддерживая антифашистский Народный фронт, СССР направил испанским республиканцам танки, самолёты и военных советников, стремясь остановить распространение фашизма.', world: '🇩🇪 Германия и 🇮🇹 Италия: Нарушая политику невмешательства, Германия (легион «Кондор») и Италия оказали прямую военную помощь мятежникам генерала Франко, испытав новую технику.' }
+    ];
+
+    // =========================================================================
+    // 4. 25 МНЕМОКАРТОЧЕК ПО 6 КАТЕГОРИЯМ ЕГЭ
+    // =========================================================================
+    const MNEMO_CATS = [
+      { id: 'all', label: 'Все (25)' },
+      { id: 'dates', label: 'Даты и хронология' },
+      { id: 'persons', label: 'Личности' },
+      { id: 'culture', label: 'Культура' },
+      { id: 'terms', label: 'Термины и ловушки' },
+      { id: 'world', label: 'Всеобщая история' },
+      { id: 'c21', label: 'Задание 21' }
+    ];
+
+    const MNEMO_DB = [
+      // Даты и хронология (5)
+      { id: 'm1', cat: 'dates', stamp: 'Даты и хронология', icon: '📅', front: 'XIV и XV съезды ВКП(б)', fact: 'XIV съезд (декабрь 1925) — курс на индустриализацию; XV съезд (декабрь 1927) — курс на коллективизацию.', rule: 'Мнемоправило: сначала строим заводы (Индустриализация = 14), потом обеспечиваем их хлебом из деревни (Коллективизация = 15).', trap: 'Ловушка: не путайте с 1928 годом — годом фактического начала 1-й пятилетки.' },
+      { id: 'm2', cat: 'dates', stamp: 'Даты и хронология', icon: '⚡', front: '«Магический 1933 год»', fact: 'В 1933 г.: старт 2-й пятилетки в СССР, приход А. Гитлера к власти в Германии, начало «Нового курса» Ф. Рузвельта в США.', rule: 'Мнемоправило: три тройки — три поворота (СССР, Германия, США).', trap: 'Ловушка: Великая депрессия началась в 1929 г., а «Новый курс» именно в 1933 г.' },
+      { id: 'm3', cat: 'dates', stamp: 'Даты и хронология', icon: '🔤', front: '1938 год: Аншлюс и Мюнхен', fact: 'Аншлюс Австрии — март 1938 г.; Мюнхенское соглашение — сентябрь 1938 г.', rule: 'Мнемоправило: по алфавиту «А» (Аншлюс, весна) идёт раньше «М» (Мюнхен, осень).', trap: 'Ловушка: бои у озера Хасан (лето 1938) прошли между Аншлюсом и Мюнхеном.' },
+      { id: 'm4', cat: 'dates', stamp: 'Даты и хронология', icon: '⚔️', front: 'Битвы ПМВ: 1914 vs 1916', fact: '1914 — Марна и Восточная Пруссия; 1916 — Верден, Сомма (танки) и Брусиловский прорыв.', rule: 'Мнемоправило: 1914 = «М» (Марна); 1916 = «В-С-Б» (Верден, Сомма, Брусилов).', trap: 'Ловушка: газовая атака у Ипра и «Великое отступление» — это 1915 год.' },
+      { id: 'm5', cat: 'dates', stamp: 'Даты и хронология', icon: '🌐', front: 'Три события 1922 года', fact: 'Апрель — Рапалльский договор; октябрь — «Поход на Рим» Муссолини; декабрь — образование СССР.', rule: 'Мнемоправило: Весна (Рапалло) → Осень (Рим) → Зима (СССР).', trap: 'Ловушка: в Задании 2 часто просят расставить события внутри одного 1922 года.' },
+
+      // Личности (4)
+      { id: 'm6', cat: 'persons', stamp: 'Личности', icon: '🎩', front: 'Наркомы иностранных дел СССР', fact: 'Г. В. Чичерин (1918–1930) → М. М. Литвинов (1930–1939) → В. М. Молотов (с мая 1939).', rule: 'Мнемокод «Ч–Л–М»: Чичерин (Рапалло) → Литвинов (Лига Наций) → Молотов (Пакт 1939).', trap: 'Ловушка: замена Литвинова на Молотова в мае 1939 г. стала сигналом поворота к Германии.' },
+      { id: 'm7', cat: 'persons', stamp: 'Личности', icon: '🪙', front: 'С. Ю. Витте vs Г. Я. Сокольников', fact: 'С. Ю. Витте — золотой рубль (1897); Г. Я. Сокольников — золотой червонец НЭПа (1922–1924).', rule: 'Мнемоправило: Витте — «царское золото», Сокольников — «советский червонец».', trap: 'Ловушка: не путайте с послевоенной реформой 1947 г. и деноминацией 1961 г.' },
+      { id: 'm8', cat: 'persons', stamp: 'Личности', icon: '⭐', front: 'Хасан (1938) vs Халхин-Гол (1939)', fact: 'Озеро Хасан (1938) — В. К. Блюхер; река Халхин-Гол (1939) — Г. К. Жуков.', rule: 'Мнемоправило: по алфавиту Блюхер (Б) был раньше (1938), Жуков (Ж) — позже (1939).', trap: 'Ловушка: Халхин-Гол находится в Монголии, а озеро Хасан — в Приморье (СССР).' },
+      { id: 'm9', cat: 'persons', stamp: 'Личности', icon: '🐎', front: 'М. В. Фрунзе vs М. Н. Тухачевский', fact: 'М. В. Фрунзе — разгром Врангеля в Крыму (1920); М. Н. Тухачевский — поход на Варшаву (1920), Кронштадт и Тамбов (1921).', rule: 'Мнемоправило: Фрунзе = Финал в Крыму (Перекоп); Тухачевский = Тамбов и Польша.', trap: 'Ловушка: С. М. Будённый командовал 1-й Конной армией, а не всем Южным фронтом.' },
+
+      // Культура (4)
+      { id: 'm10', cat: 'culture', stamp: 'Культура', icon: '🏛️', front: 'Стили архитектуры: 1900 → 1920 → 1930', fact: 'Начало XX в. — Модерн (Ф. О. Шехтель); 1920-е — Конструктивизм (К. С. Мельников); 1930-е — Соцреализм (В. И. Мухина).', rule: 'Мнемокод «М → К → С»: Модерн → Конструктивизм → Соцреализм.', trap: 'Ловушка: особняк Рябушинского — модерн (1900–1903), а не конструктивизм.' },
+      { id: 'm11', cat: 'culture', stamp: 'Культура', icon: '🏗️', front: '1-я пятилетка vs 2-я пятилетка', fact: '1-я (1928–1932): ДнепроГЭС, Турксиб, Магнитка, СТЗ. 2-я (1933–1937): Московское метро (1935), Уралмаш, ЧТЗ.', rule: 'Мнемоправило: 1-я = «ДТМ» (ДнепроГЭС, Турксиб, Магнитка); 2-я = «Метро-35».', trap: 'Ловушка: Московское метро открыли во 2-й пятилетке (1935), а не в 1-й!' },
+      { id: 'm12', cat: 'culture', stamp: 'Культура', icon: '⬛', front: 'Малевич (1915) и Петров-Водкин (1912)', fact: 'К. С. Петров-Водкин — «Купание красного коня» (1912); К. С. Малевич — «Чёрный квадрат» (1915).', rule: 'Мнемоправило: обе картины написаны ещё в Российской империи, до 1917 года!', trap: 'Ловушка: «Чёрный квадрат» часто ошибочно относят к советскому периоду.' },
+      { id: 'm13', cat: 'culture', stamp: 'Культура', icon: '🎨', front: 'Д. С. Моор (1920) vs И. М. Тоидзе (1941)', fact: 'Д. С. Моор — «Ты записался добровольцем?» (1920, Гражданская война); И. М. Тоидзе — «Родина-мать зовёт!» (1941, ВОВ).', rule: 'Мнемоправило: Будёновка (1920) = Моор; Женщина с присягой (1941) = Тоидзе.', trap: 'Ловушка: самая частая подмена авторов в заданиях по плакатам.' },
+
+      // Термины и ловушки (4)
+      { id: 'm14', cat: 'terms', stamp: 'Термины и ловушки', icon: '🏡', front: 'Хутор vs Отруб (Столыпин, 1906)', fact: 'Хутор — участок в частной собственности с переносом дома; Отруб — участок без переноса дома (дом остаётся в деревне).', rule: 'Мнемоправило: ХУтор = ХАТа едет прямо на землю. Отруб = землю «отрубили», а дом остался в деревне.', trap: 'Ловушка: в обоих случаях земля переходила в частную собственность.' },
+      { id: 'm15', cat: 'terms', stamp: 'Термины и ловушки', icon: '🌾', front: 'Продразвёрстка vs Продналог', fact: 'Продразвёрстка (1919–1921, военный коммунизм) — изъятие всех «излишков»; Продналог (с 1921, НЭП) — фиксированный налог, остаток можно продавать.', rule: 'Мнемоправило: Развёрстка = «забрать всё лишнее»; Налог = «наложили фиксированную норму, остальное на рынок».', trap: 'Ловушка: впервые продразвёрстку ввели ещё при царе в конце 1916 г.' },
+      { id: 'm16', cat: 'terms', stamp: 'Термины и ловушки', icon: '🚩', front: '4 республики-основательницы СССР (1922)', fact: '30 декабря 1922 г. договор подписали: РСФСР, УССР, БССР и ЗСФСР.', rule: 'Мнемокод «Р – У – Б – З» (Россия, Украина, Белоруссия, Закавказская федерация).', trap: 'Ловушка: Грузия, Армения и Азербайджан в 1922 г. вошли только в составе ЗСФСР!' },
+      { id: 'm17', cat: 'terms', stamp: 'Термины и ловушки', icon: '✂️', front: '«Ножницы цен» (1923, НЭП)', fact: 'Кризис сбыта: резкий разрыв между высокими ценами на промышленные товары и низкими ценами на сельхозпродукцию.', rule: 'Мнемоправило: график цен разошёлся как лезвия ножниц — крестьяне перестали покупать заводские товары.', trap: 'Ловушка: это кризис 1923 года (начало НЭПа), а не хлебозаготовительный кризис 1927–1928 гг.' },
+
+      // Всеобщая история (4)
+      { id: 'm18', cat: 'world', stamp: 'Всеобщая история', icon: '🇨🇳', front: 'Синьхайская революция (1911–1912)', fact: 'Свержение маньчжурской династии Цин в Китае и провозглашение Китайской Республики (идейный лидер Сунь Ятсен).', rule: 'Мнемоправило: 1911 = Китайская Республика (Сунь Ятсен); 1949 = КНР (Мао Цзэдун).', trap: 'Ловушка: не путайте эти две китайские революции XX века.' },
+      { id: 'm19', cat: 'world', stamp: 'Всеобщая история', icon: '🏛️', front: 'Версальско-Вашингтонская система', fact: 'Парижская конференция и Версальский мир (1919, Европа) + Вашингтонская конференция (1921–1922, Тихий океан).', rule: 'Мнемоправило: Версаль поделил Европу, Вашингтон поделил Тихий океан.', trap: 'Ловушка: Советскую Россию не пригласили ни в Париж, ни в Вашингтон.' },
+      { id: 'm20', cat: 'world', stamp: 'Всеобщая история', icon: '📉', front: 'Великая депрессия (1929–1933)', fact: 'Началась с краха на Нью-Йоркской бирже в октябре 1929 г. и охватила весь капиталистический мир.', rule: 'Мнемоправило: 1929 — биржа рухнула (кризис), 1933 — Рузвельт начал лечить («Новый курс»).', trap: 'Ловушка: плановая экономика СССР не зависела от мировых бирж и в эти годы росла (1-я пятилетка).' },
+      { id: 'm21', cat: 'world', stamp: 'Всеобщая история', icon: '🕊️', front: 'Политика «умиротворения агрессора»', fact: 'Курс Англии и Франции (Н. Чемберлен, Э. Даладье) на уступки Гитлеру ради избежания войны. Вершина — Мюнхен (сентябрь 1938).', rule: 'Мнемоправило: Мюнхен (1938) отдал Судеты Германии, но только ускорил Вторую мировую.', trap: 'Ловушка: СССР не был приглашён на Мюнхенскую конференцию.' },
+
+      // Задание 21 (4)
+      { id: 'm22', cat: 'c21', stamp: 'Задание 21', icon: '👑', front: 'ПМВ и падение монархий: Россия ↔ Германия', fact: 'Истощение в ПМВ вызвало Февральскую революцию 1917 г. в России (Николай II) и Ноябрьскую 1918 г. в Германии (Вильгельм II).', rule: 'Мнемоправило: одна причина (ПМВ) → один итог (падение обеих империй).', trap: 'Ловушка: в Задании 21 обязательно объясняйте связь факта с тезисом!' },
+      { id: 'm23', cat: 'c21', stamp: 'Задание 21', icon: '🤝', front: 'Рапалло (1922): РСФСР ↔ Германия', fact: 'Две страны-изгоя Версаля сблизились на фоне давления Антанты (царские долги у РСФСР и репарации у Германии).', rule: 'Мнемоправило: давление Антанты в Генуе → союз в соседнем Рапалло.', trap: 'Ловушка: договор подписан с демократической Веймарской Германией, за 11 лет до Гитлера.' },
+      { id: 'm24', cat: 'c21', stamp: 'Задание 21', icon: '⚖️', front: 'Госрегулирование 1930-х: СССР ↔ США', fact: 'В СССР — директивные пятилетки (Госплан); в США — «Новый курс» Ф. Рузвельта (NIRA, AAA, общественные работы, контроль банков).', rule: 'Мнемоправило: разные системы (план vs рынок), но общая тенденция — усиление государства.', trap: 'Ловушка: не пишите, что в США провели национализацию — частная собственность сохранилась!' },
+      { id: 'm25', cat: 'c21', stamp: 'Задание 21', icon: '🇪🇸', front: 'Гражданская война в Испании (1936–1939)', fact: 'СССР помогал республиканцам (Народный фронт), а Германия (легион «Кондор») и Италия — мятежникам генерала Франко.', rule: 'Мнемоправило: Испания 1936–1939 = «генеральная репетиция» Второй мировой войны.', trap: 'Ловушка: Великобритания и Франция официально придерживались политики «невмешательства».' }
+    ];
+
+    // =========================================================================
+    // 5. ЛЕНТА СИНХРОНИЗАЦИИ (1900–1939)
+    // =========================================================================
+    const SYNC_DATA = [
+      { period: '1900-1914', year: '1900–1905', ru: 'Особняк Рябушинского (Ф. Шехтель), Русско-японская война (1904–1905), Цусима, Портсмутский мир (С. Витте), Манифест 17 октября 1905 г.', world: 'Англо-французское соглашение «Сердечное согласие» (1904).' },
+      { period: '1900-1914', year: '1906–1912', ru: 'Начало Столыпинской реформы (1906), третьеиюньский переворот (1907), убийство Столыпина (1911), «Купание красного коня» и Ленский расстрел (1912).', world: 'Англо-русское соглашение — завершение Антанты (1907); Синьхайская революция в Китае (1911–1912, Сунь Ятсен).' },
+      { period: '1914-1922', year: '1914–1916', ru: 'Вступление в ПМВ (1914), «Великое отступление» и «Чёрный квадрат» Малевича (1915), Брусиловский прорыв (1916).', world: 'Сараевское убийство и битва на Марне (1914); химоружие у Ипра (1915); Верден и первые танки на Сомме (1916).' },
+      { period: '1914-1922', year: '1917–1918', ru: 'Февральская и Октябрьская революции, Декрет о мире (1917); Брестский мир (март 1918), начало Гражданской войны.', world: 'Вступление США в ПМВ (апрель 1917); Ноябрьская революция в Германии и Компьенское перемирие (11 ноября 1918).' },
+      { period: '1914-1922', year: '1919–1921', ru: 'Башня Татлина (1919), плакат Д. Моора и разгром Врангеля М. Фрунзе (1920); Кронштадт и X съезд РКП(б) — переход к НЭПу (1921).', world: 'Версальский мир и создание Лиги Наций (1919); начало Вашингтонской конференции (1921–1922).' },
+      { period: '1921-1929', year: '1922–1924', ru: 'Рапалльский договор (Г. Чичерин), денежная реформа Г. Сокольникова (червонец), образование СССР (30 дек. 1922).', world: '«Поход на Рим» Б. Муссолини в Италии (окт. 1922); «План Дауэса» (1924).' },
+      { period: '1921-1929', year: '1925–1929', ru: 'XIV съезд — индустриализация (1925); XV съезд — коллективизация (1927); дом К. Мельникова и 1-я пятилетка (с 1928).', world: 'Пакт Бриана–Келлога (1928); крах на бирже в Нью-Йорке и начало Великой депрессии (окт. 1929).' },
+      { period: '1929-1939', year: '1930–1935', ru: 'Мавзолей А. Щусева и «Головокружение от успехов» (1930); ДнепроГЭС (1932); 2-я пятилетка (с 1933); вступление в Лигу Наций (1934); метро и Стаханов (1935).', world: 'Приход А. Гитлера к власти в Германии и начало «Нового курса» Ф. Д. Рузвельта в США (1933).' },
+      { period: '1929-1939', year: '1936–1937', ru: 'Конституция СССР (1936); «Рабочий и колхозница» В. Мухиной в Париже (1937).', world: 'Народный фронт во Франции, Гражданская война в Испании и Антикоминтерновский пакт Германии и Японии (1936; Италия — 1937).' },
+      { period: '1929-1939', year: '1938–1939', ru: 'Озеро Хасан (1938); Халхин-Гол (Г. Жуков), пакт Молотова–Риббентропа (23 авг. 1939), Советско-финляндская война (с 30 нояб. 1939).', world: 'Аншлюс Австрии (март 1938), Мюнхенское соглашение (сент. 1938), нападение Германии на Польшу — начало ВМВ (1 сент. 1939).' }
+    ];
+
+    const RANKS = [
+      { min: 0, name: 'Архивариус' },
+      { min: 100, name: 'Летописец' },
+      { min: 250, name: 'Историк' },
+      { min: 450, name: 'Магистр' },
+      { min: 750, name: 'Эксперт ФИПИ' },
+      { min: 1100, name: 'Стобалльник' }
+    ];
+
+    const SEALS = [
+      { id: 's1', icon: '🏛️', title: 'Знаток культуры', desc: 'Решите 5 заданий по культуре', check: s => (s.modeStats.culture?.ok || 0) >= 5 },
+      { id: 's2', icon: '🎖️', title: 'Мастер досье', desc: 'Опознайте 5 личностей', check: s => (s.modeStats.persons?.ok || 0) >= 5 },
+      { id: 's3', icon: '📜', title: 'Хранитель архива', desc: 'Разберите 4 исторических документа', check: s => (s.modeStats.docs?.ok || 0) >= 4 },
+      { id: 's4', icon: '⏳', title: 'Повелитель времени', desc: 'Решите 3 набора хронологии', check: s => (s.modeStats.chrono?.ok || 0) >= 3 },
+      { id: 's5', icon: '🃏', title: 'Мнемотехник', desc: 'Запомните 8 мнемокарточек', check: s => s.mnemoKnown.length >= 8 },
+      { id: 's6', icon: '⚡', title: 'Молния архива', desc: 'Наберите 60+ очков в Блице', check: s => s.blitzBest >= 60 }
+    ];
+
+    // =========================================================================
+    // 6. СОСТОЯНИЕ И LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = 'ege_archive_modern_1900_1939_v1';
+
+    function defaultState() {
+      return {
+        theme: 'light',
+        xp: 0,
+        streak: 0,
+        bestStreak: 0,
+        blitzBest: 0,
+        mistakes: [],
+        mnemoKnown: [],
+        c21Done: [],
+        modeStats: {
+          culture: { ok: 0, total: 0 },
+          persons: { ok: 0, total: 0 },
+          docs: { ok: 0, total: 0 },
+          test: { ok: 0, total: 0 },
+          chrono: { ok: 0, total: 0 },
+          c21: { ok: 0, total: 0 }
+        }
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'play';
+    let selectedPeriod = 'all';
+    let mnemoCat = 'all';
+    let mnemoDeck = [...MNEMO_DB];
+    let mnemoIdx = 0;
+
+    let game = {
+      active: false, mode: null, queue: [], index: 0,
+      correct: 0, xpEarned: 0, answered: false,
+      chronoShuffled: [], chronoPicked: [],
+      blitzTimer: null, blitzLeft: 60, blitzScore: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (!raw) return defaultState();
+        return {
+          ...defaultState(),
+          ...raw,
+          modeStats: { ...defaultState().modeStats, ...(raw.modeStats || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateHeader();
+    }
+
+    function getAllItems() {
+      return [...CULTURE_DB, ...PERSONS_DB, ...DOCS_DB, ...TEST_DB, ...CHRONO_DB, ...C21_DB];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 7. ТЕМА, ШАПКА И НАВИГАЦИЯ
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent =
+        state.theme === 'dark' ? '☀️ Дневной архив' : '🌙 Ночная библиотека';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function getRank(xp) {
+      let r = RANKS[0].name;
+      for (const item of RANKS) if (xp >= item.min) r = item.name;
+      return r;
+    }
+
+    function updateHeader() {
+      document.getElementById('hdrRank').textContent = getRank(state.xp);
+      document.getElementById('hdrXp').textContent = state.xp;
+      document.getElementById('hdrStreak').textContent = state.streak;
+      document.getElementById('blitzBestLabel').textContent = state.blitzBest;
+
+      const badge = document.getElementById('navMistakesBadge');
+      badge.textContent = state.mistakes.length;
+      badge.classList.toggle('hidden', state.mistakes.length === 0);
+    }
+
+    function switchTab(tab) {
+      stopBlitz();
+      game.active = false;
+      currentTab = tab;
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+
+      ['play', 'mnemo', 'sync', 'mistakes', 'profile'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+
+      if (tab === 'mnemo') renderMnemo();
+      if (tab === 'sync') renderSync();
+      if (tab === 'mistakes') renderMistakes();
+      if (tab === 'profile') renderProfile();
+    }
+
+    function renderPeriodFilters() {
+      const wrap = document.getElementById('periodFilters');
+      wrap.innerHTML = '';
+      PERIODS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (p.id === selectedPeriod ? ' active' : '');
+        btn.textContent = p.label;
+        btn.onclick = () => { selectedPeriod = p.id; renderPeriodFilters(); };
+        wrap.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 8. ИГРОВОЙ ДВИЖОК
+    // =========================================================================
+    function startGame(mode) {
+      const byPeriod = item => selectedPeriod === 'all' || item.period === selectedPeriod;
+      let pool = [];
+
+      if (mode === 'culture') pool = CULTURE_DB.filter(byPeriod);
+      else if (mode === 'persons') pool = PERSONS_DB.filter(byPeriod);
+      else if (mode === 'docs') pool = DOCS_DB.filter(byPeriod);
+      else if (mode === 'test') pool = TEST_DB.filter(byPeriod);
+      else if (mode === 'chrono') pool = CHRONO_DB.filter(byPeriod);
+      else if (mode === 'c21') pool = C21_DB.filter(byPeriod);
+      else if (mode === 'blitz') pool = [...TEST_DB, ...CULTURE_DB, ...PERSONS_DB];
+      else if (mode === 'mistakes') pool = getAllItems().filter(i => state.mistakes.includes(i.id));
+
+      if (pool.length === 0) {
+        showToast('В выбранном этапе нет заданий этого режима. Переключите фильтр на «Весь период 1900–1939».');
+        return;
+      }
+
+      stopBlitz();
+      game = {
+        active: true, mode, queue: shuffle(pool), index: 0,
+        correct: 0, xpEarned: 0, answered: false,
+        chronoShuffled: [], chronoPicked: [],
+        blitzTimer: null, blitzLeft: 60, blitzScore: 0
+      };
+
+      ['play', 'mnemo', 'sync', 'mistakes', 'profile'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      const timerBox = document.getElementById('blitzTimerBox');
+      if (mode === 'blitz') {
+        timerBox.classList.remove('hidden');
+        timerBox.textContent = '⏱ 60 СЕК';
+        game.blitzTimer = setInterval(() => {
+          game.blitzLeft -= 1;
+          timerBox.textContent = `⏱ ${game.blitzLeft} СЕК`;
+          document.getElementById('gameProgressBar').style.width = `${(game.blitzLeft / 60) * 100}%`;
+          if (game.blitzLeft <= 0) finishGame();
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      renderQuestion();
+    }
+
+    function stopBlitz() {
+      if (game.blitzTimer) { clearInterval(game.blitzTimer); game.blitzTimer = null; }
+    }
+
+    function renderQuestion() {
+      const q = game.queue[game.index];
+      game.answered = false;
+
+      if (game.mode === 'blitz') {
+        document.getElementById('gameCounter').textContent = `Блиц · Очки: ${game.blitzScore}`;
+        document.getElementById('gameProgressBar').style.width = `${(game.blitzLeft / 60) * 100}%`;
+      } else {
+        document.getElementById('gameCounter').textContent = `Вопрос ${game.index + 1} / ${game.queue.length}`;
+        document.getElementById('gameProgressBar').style.width = `${Math.round((game.index / game.queue.length) * 100)}%`;
+      }
+
+      document.getElementById('gameTaskStamp').textContent = q.taskRef;
+      const combo = document.getElementById('gameComboStamp');
+      if (state.streak >= 2) {
+        combo.classList.remove('hidden');
+        combo.textContent = `Серия ×${state.streak}`;
+      } else {
+        combo.classList.add('hidden');
+      }
+
+      const visBox = document.getElementById('visualContainer');
+      const docBox = document.getElementById('docContainer');
+      const optBox = document.getElementById('gameOptions');
+      visBox.classList.add('hidden'); visBox.innerHTML = '';
+      docBox.classList.add('hidden'); docBox.classList.remove('revealed'); docBox.innerHTML = '';
+      optBox.innerHTML = '';
+      document.getElementById('chronoControls').classList.add('hidden');
+      document.getElementById('c21Container').classList.add('hidden');
+      document.getElementById('gameExplain').classList.add('hidden');
+      document.getElementById('gameNextBtn').classList.add('hidden');
+
+      if (q.mode === 'culture' && SVG_CULTURE[q.svgKey]) {
+        visBox.innerHTML = `${SVG_CULTURE[q.svgKey]}<div class="visual-caption">${q.caption}</div>`;
+        visBox.classList.remove('hidden');
+      } else if (q.mode === 'persons' && SVG_PERSONS[q.svgKey]) {
+        const factsHtml = q.facts ? `<div class="dossier-facts"><ul>${q.facts.map(f => `<li>${f}</li>`).join('')}</ul></div>` : '';
+        visBox.innerHTML = `${SVG_PERSONS[q.svgKey]}<div class="visual-caption">${q.caption}</div>${factsHtml}`;
+        visBox.classList.remove('hidden');
+      }
+
+      if (q.mode === 'docs') {
+        docBox.innerHTML = `<div class="doc-header"><span>${q.docMeta}</span><span class="stamp">Архивный лист</span></div><div>${q.docHtml}</div>`;
+        docBox.classList.remove('hidden');
+      }
+
+      if (q.mode === 'chrono') {
+        document.getElementById('gameQuestion').textContent = 'Расположите события в хронологическом порядке (от самого раннего к самому позднему):';
+        document.getElementById('chronoControls').classList.remove('hidden');
+        game.chronoShuffled = shuffle(q.items.map((it, i) => ({ ...it, order: i })));
+        game.chronoPicked = [];
+        renderChronoOptions();
+      } else if (q.mode === 'c21') {
+        document.getElementById('gameQuestion').textContent = q.question;
+        document.getElementById('c21Container').classList.remove('hidden');
+        document.getElementById('c21RuInput').value = '';
+        document.getElementById('c21WorldInput').value = '';
+        document.getElementById('c21RevealBtn').classList.remove('hidden');
+        document.getElementById('c21ModelBox').classList.add('hidden');
+        ['chk1', 'chk2', 'chk3'].forEach(id => document.getElementById(id).checked = false);
+        updateC21Score();
+      } else {
+        document.getElementById('gameQuestion').textContent = q.question;
+        const opts = shuffle(q.options.map((text, idx) => ({ text, ok: idx === q.correct })));
+        opts.forEach(o => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = o.text;
+          btn.onclick = () => handleQuizAnswer(btn, o.ok, q);
+          optBox.appendChild(btn);
+        });
+      }
+    }
+
+    function recordStat(q, isCorrect, baseXp) {
+      const cat = q.mode;
+      if (state.modeStats[cat]) {
+        state.modeStats[cat].total += 1;
+        if (isCorrect) state.modeStats[cat].ok += 1;
+      }
+      if (isCorrect) {
+        game.correct += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        const mult = game.mode === 'blitz' ? Math.min(3, 1 + Math.floor(state.streak / 3)) : 1;
+        const pts = baseXp * mult;
+        state.xp += pts;
+        game.xpEarned += pts;
+        if (game.mode === 'blitz') game.blitzScore += pts;
+        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        if (q.mode === 'c21' && !state.c21Done.includes(q.id)) state.c21Done.push(q.id);
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+      }
+      saveState();
+    }
+
+    function handleQuizAnswer(clickedBtn, isCorrect, q) {
+      if (game.answered) return;
+      game.answered = true;
+
+      if (q.mode === 'docs') document.getElementById('docContainer').classList.add('revealed');
+
+      document.querySelectorAll('#gameOptions .opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === q.options[q.correct]) b.classList.add('correct');
+      });
+      if (!isCorrect) clickedBtn.classList.add('wrong');
+
+      recordStat(q, isCorrect, 10);
+
+      if (game.mode === 'blitz') {
+        setTimeout(() => { if (game.active && game.blitzLeft > 0) nextQuestion(); }, 420);
+        return;
+      }
+
+      const exp = document.getElementById('gameExplain');
+      exp.className = 'explain-box ' + (isCorrect ? 'good' : 'bad');
+      const markerNote = q.mode === 'docs' ? '<div style="margin-top:6px; font-size:0.83rem;"><strong>✦ Слова-маркеры подсвечены жёлтым прямо в тексте документа выше.</strong></div>' : '';
+      exp.innerHTML = `<strong>${isCorrect ? '✓ Верно!' : '✕ Ошибка (добавлено в «Ошибки»)'}</strong><div style="margin-top:4px;">${q.explanation}</div>${markerNote}`;
+      exp.classList.remove('hidden');
+      document.getElementById('gameNextBtn').classList.remove('hidden');
+    }
+
+    function renderChronoOptions() {
+      const box = document.getElementById('gameOptions');
+      box.innerHTML = '';
+      game.chronoShuffled.forEach((it, idx) => {
+        const pos = game.chronoPicked.indexOf(idx);
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.disabled = game.answered;
+        btn.innerHTML = `<span class="order-num ${pos !== -1 ? 'picked' : ''}">${pos !== -1 ? pos + 1 : '•'}</span><span>${game.answered ? `${it.text} <strong>(${it.year})</strong>` : it.text}</span>`;
+        btn.onclick = () => {
+          if (game.answered) return;
+          if (pos === -1) game.chronoPicked.push(idx);
+          else game.chronoPicked = game.chronoPicked.filter(x => x !== idx);
+          renderChronoOptions();
+        };
+        box.appendChild(btn);
+      });
+      document.getElementById('chronoSubmitBtn').disabled = game.answered || game.chronoPicked.length !== game.chronoShuffled.length;
+    }
+
+    function clearChrono() {
+      if (game.answered) return;
+      game.chronoPicked = [];
+      renderChronoOptions();
+    }
+
+    function submitChrono() {
+      if (game.answered) return;
+      game.answered = true;
+      const q = game.queue[game.index];
+      const userOrder = game.chronoPicked.map(i => game.chronoShuffled[i].order);
+      const isCorrect = userOrder.every((v, i) => v === i);
+
+      renderChronoOptions();
+      document.querySelectorAll('#gameOptions .opt-btn').forEach(b => b.classList.add(isCorrect ? 'correct' : 'wrong'));
+      recordStat(q, isCorrect, 15);
+
+      const exp = document.getElementById('gameExplain');
+      exp.className = 'explain-box ' + (isCorrect ? 'good' : 'bad');
+      exp.innerHTML = `<strong>${isCorrect ? '✓ Хронология верна!' : '✕ Неверный порядок'}</strong><div style="margin-top:4px;">${q.explanation}</div>`;
+      exp.classList.remove('hidden');
+      document.getElementById('gameNextBtn').classList.remove('hidden');
+    }
+
+    function revealC21() {
+      const q = game.queue[game.index];
+      document.getElementById('c21RevealBtn').classList.add('hidden');
+      document.getElementById('c21RuModel').textContent = q.ru;
+      document.getElementById('c21WorldModel').textContent = q.world;
+      document.getElementById('c21ModelBox').classList.remove('hidden');
+    }
+
+    function updateC21Score() {
+      const pts = ['chk1', 'chk2', 'chk3'].filter(id => document.getElementById(id).checked).length;
+      document.getElementById('c21SelfScore').textContent = `Самооценка: ${pts} / 3 балла`;
+    }
+
+    function gradeC21(passed) {
+      recordStat(game.queue[game.index], passed, 20);
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      game.index += 1;
+      if (game.mode === 'blitz' && game.index >= game.queue.length) {
+        game.queue = shuffle([...TEST_DB, ...CULTURE_DB, ...PERSONS_DB]);
+        game.index = 0;
+      }
+      if (game.index < game.queue.length) renderQuestion();
+      else finishGame();
+    }
+
+    function finishGame() {
+      stopBlitz();
+      game.active = false;
+      if (game.mode === 'blitz' && game.blitzScore > state.blitzBest) {
+        state.blitzBest = game.blitzScore;
+        saveState();
+      }
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const total = game.mode === 'blitz' ? Math.max(1, game.index) : game.queue.length;
+      const acc = Math.round((game.correct / total) * 100);
+      document.getElementById('resCorrect').textContent = `${game.correct}/${total}`;
+      document.getElementById('resAccuracy').textContent = `${acc}%`;
+      document.getElementById('resXp').textContent = `+${game.xpEarned}`;
+      document.getElementById('resTitle').textContent = game.mode === 'blitz' ? `Блиц завершён (${game.blitzScore} очк.)` : 'Раунд завершён';
+      document.getElementById('resDesc').textContent = acc >= 80
+        ? 'Отличный результат уровня 85+ баллов ЕГЭ!'
+        : 'Повторите сложные темы в «Мнемокарточках» и отработайте ошибки.';
+      document.getElementById('resMistakesBtn').classList.toggle('hidden', state.mistakes.length === 0);
+    }
+
+    function exitGame() {
+      stopBlitz();
+      switchTab(currentTab);
+    }
+
+    // =========================================================================
+    // 9. МНЕМОКАРТОЧКИ, СИНХРОНИЗАЦИЯ, ОШИБКИ, ПРОФИЛЬ
+    // =========================================================================
+    function renderMnemoFilters() {
+      const wrap = document.getElementById('mnemoCatFilters');
+      wrap.innerHTML = '';
+      MNEMO_CATS.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (c.id === mnemoCat ? ' active' : '');
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          mnemoCat = c.id;
+          mnemoDeck = mnemoCat === 'all' ? [...MNEMO_DB] : MNEMO_DB.filter(m => m.cat === mnemoCat);
+          mnemoIdx = 0;
+          renderMnemo();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderMnemo() {
+      renderMnemoFilters();
+      const card = mnemoDeck[mnemoIdx];
+      document.getElementById('mnemoFlipCard').classList.remove('flipped');
+      document.getElementById('mnemoCounter').textContent = `Карточка ${mnemoIdx + 1} / ${mnemoDeck.length}`;
+
+      const known = state.mnemoKnown.includes(card.id);
+      document.getElementById('mnemoStatus').textContent = known ? '✓ Запомнено' : 'Нажмите на карточку для переворота ↻';
+      document.getElementById('mnemoFrontStamp').textContent = card.stamp;
+      document.getElementById('mnemoFrontIcon').textContent = card.icon;
+      document.getElementById('mnemoFrontTitle').textContent = card.front;
+
+      document.getElementById('mnemoBackStamp').textContent = card.stamp;
+      document.getElementById('mnemoBackFact').textContent = card.fact;
+      document.getElementById('mnemoBackRule').textContent = card.rule;
+      document.getElementById('mnemoBackTrap').textContent = card.trap;
+
+      const pct = Math.round((state.mnemoKnown.length / MNEMO_DB.length) * 100);
+      document.getElementById('mnemoMasteryBadge').textContent = `Изучено: ${state.mnemoKnown.length} / ${MNEMO_DB.length}`;
+      document.getElementById('mnemoProgressBar').style.width = pct + '%';
+    }
+
+    function flipMnemo() { document.getElementById('mnemoFlipCard').classList.toggle('flipped'); }
+    function nextMnemo() { mnemoIdx = (mnemoIdx + 1) % mnemoDeck.length; renderMnemo(); }
+    function prevMnemo() { mnemoIdx = (mnemoIdx - 1 + mnemoDeck.length) % mnemoDeck.length; renderMnemo(); }
+    function shuffleMnemo() { mnemoDeck = shuffle(mnemoDeck); mnemoIdx = 0; renderMnemo(); showToast('Колода перемешана'); }
+
+    function markMnemo(isKnown) {
+      const card = mnemoDeck[mnemoIdx];
+      if (isKnown) {
+        if (!state.mnemoKnown.includes(card.id)) {
+          state.mnemoKnown.push(card.id);
+          state.xp += 5;
+        }
+        showToast('Карточка отмечена как изученная (+5 XP)');
+      } else {
+        state.mnemoKnown = state.mnemoKnown.filter(id => id !== card.id);
+        showToast('Карточка оставлена на повторение');
+      }
+      saveState();
+      nextMnemo();
+    }
+
+    function renderSync() {
+      const q = document.getElementById('syncSearch').value.trim().toLowerCase();
+      const p = document.getElementById('syncPeriod').value;
+      const rows = SYNC_DATA.filter(r => (p === 'all' || r.period === p) && (!q || `${r.year} ${r.ru} ${r.world}`.toLowerCase().includes(q)));
+
+      const list = document.getElementById('syncList');
+      if (rows.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft);">По запросу «${q}» ничего не найдено.</div>`;
+        return;
+      }
+
+      list.innerHTML = rows.map(r => `
+        <div class="sync-card">
+          <span class="stamp gold">${r.year}</span>
+          <div class="sync-cols">
+            <div class="sync-col">
+              <div class="sync-col-title">🇷🇺 Россия / СССР</div>
+              <div>${r.ru}</div>
+            </div>
+            <div class="sync-col">
+              <div class="sync-col-title">🌍 Всеобщая история</div>
+              <div>${r.world}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMistakes() {
+      const mItems = getAllItems().filter(i => state.mistakes.includes(i.id));
+      const btn = document.getElementById('practiceMistakesBtn');
+      btn.textContent = `Отработать ошибки (${mItems.length})`;
+      btn.disabled = mItems.length === 0;
+
+      const list = document.getElementById('mistakesList');
+      list.innerHTML = mItems.length === 0
+        ? `<div style="padding:18px; text-align:center; background:var(--paper-alt); border:1px solid var(--border); border-radius:6px; color:var(--ink-soft);">Ошибок нет — отличная работа!</div>`
+        : mItems.map(i => `<div style="padding:12px 14px; margin-bottom:8px; background:var(--paper-alt); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem;"><strong>${i.taskRef}:</strong> ${i.question || 'Хронологический набор (Задание 2)'}</div>`).join('');
+    }
+
+    function renderProfile() {
+      document.getElementById('profRank').textContent = getRank(state.xp);
+      document.getElementById('profXp').textContent = state.xp;
+      document.getElementById('profBestStreak').textContent = state.bestStreak;
+      document.getElementById('profBlitz').textContent = state.blitzBest;
+      document.getElementById('profMnemo').textContent = `${state.mnemoKnown.length}/${MNEMO_DB.length}`;
+      document.getElementById('profC21').textContent = `${state.c21Done.length}/${C21_DB.length}`;
+
+      const labels = {
+        culture: 'Культура (Зад. 7)',
+        persons: 'Личности (Зад. 5)',
+        docs: 'Документы (6, 13–14)',
+        test: 'СССР и Мир (1, 3, 5)',
+        chrono: 'Хронология (Зад. 2)',
+        c21: 'Задание 21'
+      };
+
+      document.getElementById('modeStatsGrid').innerHTML = Object.keys(labels).map(k => {
+        const st = state.modeStats[k] || { ok: 0, total: 0 };
+        const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
+        return `<div class="stat-card"><div class="val">${pct}%</div><div class="lbl">${labels[k]} (${st.ok}/${st.total})</div></div>`;
+      }).join('');
+
+      document.getElementById('sealsGrid').innerHTML = SEALS.map(s => {
+        const ok = s.check(state);
+        return `<div class="seal-card ${ok ? 'unlocked' : ''}"><div class="seal-icon">${s.icon}</div><div><div style="font-weight:700; font-size:0.9rem;">${s.title} ${ok ? '✓' : ''}</div><div style="font-size:0.78rem; color:var(--ink-soft);">${s.desc}</div></div></div>`;
+      }).join('');
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('resetModal').classList.add('hidden'); }
+    function confirmReset() {
+      const keepTheme = state.theme;
+      state = { ...defaultState(), theme: keepTheme };
+      saveState();
+      closeResetModal();
+      renderProfile();
+      showToast('Весь прогресс сброшен');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // Инициализация
+    applyTheme();
+    renderPeriodFilters();
+    updateHeader();
+    renderSync();
+  </script>
+</body>
+</html>
